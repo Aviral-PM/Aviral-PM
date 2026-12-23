@@ -7,6 +7,9 @@ const cream = '#F7F4EC'
 const ink = '#14120F'
 const account = 'Aviral-PM'
 const width = 860, pad = 40, inner = width - 2 * pad
+const bio = 'AI product manager building Brahman OS, an operating system for product work.'
+const unit = 4, pixel = 2 * unit, portraitSize = 40 * pixel
+const heroHeight = pad + portraitSize + 100
 const stack = ['GitHub', 'Node', 'Python', 'Vercel', 'Codex', 'Claude Code',
   'Jev', 'Lovable', 'n8n', 'Notion', 'Figma', 'Google AI Studio']
 const projects = ['Retrieval-augmented knowledge base', 'Ontology layer',
@@ -129,7 +132,7 @@ function portrait() {
   const file = 'profile/avatar.jpg'
   if (!existsSync(file)) {
     console.warn('Add profile/avatar.jpg and run node build.mjs')
-    return reveal('<circle cx="430" cy="160" r="64"/><path d="M300 320a130 75 0 0 1 260 0Z"/>')
+    return '<circle cx="160" cy="124" r="56"/><path d="M48 268a112 64 0 0 1 224 0Z"/>'
   }
   const size = 1040
   const crop = cropJPEG(readFileSync(file), 216, 0, size)
@@ -157,9 +160,11 @@ function portrait() {
         }
       const adjusted = value + .85 * (value - sum / Math.max(count,1))
       const level = value > 244 ? 6 : [22,45,74,106,145].filter(t => adjusted > t).length
-      row += `<rect x="${230 + x * 10}" y="${pad + y * 10}" width="9.6" height="9.6" class="tone${level}"/>`
+      // Stagger the cells within each row, moving down the crop in two seconds.
+      const delay = 45 * y + ((x * 37 + y * 13) % 40) * 3
+      row += `<rect x="${x * pixel}" y="${y * pixel}" width="${pixel - .4}" height="${pixel - .4}" class="tile tone${level}" style="animation-delay:${delay}ms"/>`
     }
-    rows.push(reveal(row, y / 40))
+    rows.push(row)
   }
   return rows.join('\n')
 }
@@ -207,7 +212,7 @@ function escape(value) {
   return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 }
 function reveal(content, phase = 0) {
-  return `<g class="part" style="animation-delay:${(phase * 1.2 - 2).toFixed(2)}s">${content}</g>`
+  return `<g class="part" style="animation-delay:${(phase * .45).toFixed(2)}s">${content}</g>`
 }
 function text(value, x, y, size, cls = '') {
   return `<text x="${x}" y="${y}" font-size="${size}" class="${cls}">${escape(value)}</text>`
@@ -227,8 +232,20 @@ function nameplate() {
     R:[30,17,17,30,20,18,17], L:[16,16,16,16,16,16,31], S:[15,16,16,14,1,1,30],
     H:[17,17,17,31,17,17,17], M:[17,27,21,21,17,17,17]
   }
-  return [...'AVIRALSHARMA'].map((c,i) =>
-    reveal(squares(letters[c], pad + 1 + 60*i + (i >= 6 ? 70 : 0), pad, 10, 2), i/12)).join('')
+  const pitch = 3 * unit
+  const firstRow = pad + (portraitSize - 16 * pitch) / 2
+  return ['AVIRAL','SHARMA'].map((word,line) => [...word].map((c,i) =>
+    squares(letters[c], pad + 6*pitch*i, firstRow + 9*pitch*line, pitch, 2)
+  ).join('')).join('')
+}
+function hero() {
+  const photo = `<g transform="translate(${width - pad - portraitSize} ${pad})">${portrait()}</g>`
+  const line = `<text x="${pad}" y="${heroHeight - 46}" font-family="Georgia,serif" font-size="23" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${bio}</text>`
+  // The three dashes share one leading edge and fade into a short tail.
+  const beam = [80, 50, 24].map((length,i) =>
+    `<rect class="beam" x="1.5" y="1.5" width="${width-3}" height="${heroHeight-3}" rx="18.5" pathLength="1000" stroke-dasharray="${length} ${1000-length}" opacity="${[.25,.55,1][i]}" style="animation-delay:-${(80-length)*.008}s"/>`
+  ).join('')
+  return nameplate() + photo + line + beam
 }
 function items(values, columns) {
   return values.map((v,i) => {
@@ -245,9 +262,12 @@ function metrics(values) {
 }
 function calendarGrid(days) {
   // 52 full columns of seven consecutive days, ending today.
-  return Array.from({length:52}, (_,i) => reveal(days.slice(-364).slice(i*7,i*7+7).map(({level},j) =>
-    `<rect class="green" opacity="${[.20,.42,.62,.82,1][level]}" x="${pad+i*15}" y="${216+j*15}" width="12" height="12"/>`
-  ).join(''), i/52)).join('')
+  return Array.from({length:52}, (_,i) => {
+    const cells = days.slice(-364).slice(i*7,i*7+7).map(({level},j) =>
+      `<rect class="green" opacity="${[.20,.42,.62,.82,1][level]}" x="${pad+i*15}" y="${216+j*15}" width="12" height="12"/>`
+    ).join('')
+    return `<g class="column" style="animation-delay:${i*30}ms">${cells}</g>`
+  }).join('')
 }
 function mix(a,b,t) {
   const rgb = hex => hex.slice(1).match(/../g).map(c => parseInt(c,16))
@@ -257,24 +277,48 @@ const icons = {
   stack:[31,0,31,0,31], stats:[1,5,5,21,21], languages:[4,10,17,10,4],
   streak:[1,3,14,12,16], projects:[24,31,17,17,31], building:[4,14,31,14,4], contact:[31,27,21,17,31]
 }
+// Keep the texture behind the content and inside the rounded paper.
+function grain(dark) {
+  return `<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="12"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+</defs>
+<rect width="100%" height="100%" rx="20" filter="url(#grain)" opacity="${dark ? .045 : .08}"/>`
+}
+
 function card(id, title, height, body) {
   const heading = icons[id] ? reveal(squares(icons[id], pad, pad+4, 6, 1) + text(title, pad+48, pad+30, 36, 'serif')) : ''
   return dark => {
-    const paper = dark ? ink : cream
-    const foreground = dark ? cream : ink
+    const inverted = id === 'building'
+    const paper = inverted ? (dark ? cream : accent) : (dark ? ink : cream)
+    const foreground = paper === cream ? ink : cream
     const shadows = dark ? [.34, .55, .77] : [0, 1/3, 2/3]
+    // Let the lightest, background cells show the grain of the paper below.
     const tones = [...shadows.map(t => mix(ink,accent,t)), accent,
-      mix(accent,cream,1/3), mix(accent,cream,2/3), paper]
+      mix(accent,cream,1/3), mix(accent,cream,2/3), 'none']
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
 <title>${escape(title)}</title>
 <style>
 svg{color:${foreground};fill:currentColor;font-family:system-ui,sans-serif}
-.paper{fill:${paper}}.green{fill:${accent}}.serif{font-family:Georgia,serif;font-weight:bold}
-${id === 'portrait' ? tones.map((color,i) => `.tone${i}{fill:${color}}`).join('') : ''}
-@keyframes build{0%,100%{opacity:0;transform:translateY(5px)}6%,92%{opacity:1;transform:none}98%{opacity:0;transform:translateY(-5px)}}
-@media(prefers-reduced-motion:no-preference){.part{animation:build 12s ease-in-out infinite}}
+.paper{fill:${paper}}.green{fill:${inverted ? foreground : accent}}.serif{font-family:Georgia,serif;font-weight:bold}
+${id === 'hero' ? tones.map((color,i) => `.tone${i}{fill:${color}}`).join('') : ''}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .part,.column{animation:appear .3s ease-out backwards}
+}
+${id === 'hero' ? `.beam{fill:none;stroke:${accent};stroke-width:2.5;stroke-linecap:round}
+@keyframes orbit{to{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:no-preference){
+  .tile{animation:appear .13s ease-out backwards}
+  .beam{animation:orbit 8s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){.beam{display:none}}` : ''}
 </style>
 <rect class="paper" width="100%" height="100%" rx="20"/>
+${paper === accent ? '' : grain(paper === ink)}
 ${heading}${body}
 </svg>
 `
@@ -289,8 +333,7 @@ const languageRows = languages.length ? languages.map(([lang,n],i) =>
     `<rect class="green" x="350" y="${115+i*46}" width="${380*n/languages[0][1]}" height="14"/>`, (i+1)/languages.length)
 ).join('') : reveal(text('No public language data yet.', pad, 130, 23), .5)
 const cards = {
-  name: card('name','AVIRAL SHARMA',148,nameplate()),
-  portrait: card('portrait','Aviral Sharma',480,portrait()),
+  hero: card('hero',`Aviral Sharma. ${bio}`,heroHeight,hero()),
   stack: card('stack','Stack',307,items(stack,[0,260,520])),
   stats: card('stats','GitHub stats',231,metrics(stats)),
   languages: card('languages','Top languages',176 + languages.length*46,languageRows +

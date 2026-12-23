@@ -1,13 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/name.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/name.svg">
-  <img src="assets/name.svg" width="860" alt="AVIRAL SHARMA">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/portrait.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/portrait.svg">
-  <img src="assets/portrait.svg" width="860" alt="Aviral Sharma in a 40 by 40 grid">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero.svg">
+  <img src="assets/hero.svg" width="860" alt="Aviral Sharma. AI product manager building Brahman OS, an operating system for product work.">
 </picture>
 
 <picture>
@@ -58,10 +52,4 @@
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake.svg">
   <img src="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake.svg" width="860" alt="Snake moving through my GitHub contributions">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-night-green.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile-3d-contrib/profile-green-animate.svg">
-  <img src="profile-3d-contrib/profile-green-animate.svg" width="860" alt="3D GitHub contribution calendar">
 </picture>

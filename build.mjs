@@ -11,6 +11,7 @@ const bio = 'AI product manager building Brahman OS, an operating system for pro
 const unit = 4, pixel = 2 * unit, portraitSize = 40 * pixel
 const heroHeight = pad + portraitSize + 100
 const stack = ['GitHub', 'Node', 'Python', 'Vercel', 'Codex', 'Claude Code',
+  'ChatGPT', 'Claude', 'Gemini', 'Perplexity',
   'Jev', 'Lovable', 'n8n', 'Notion', 'Figma', 'Google AI Studio']
 const projects = ['Retrieval-augmented knowledge base', 'Ontology layer',
   'Spec-first coding', 'ApproveOps', 'MeshMCP', 'Brahman OS']
@@ -161,12 +162,26 @@ function portrait() {
       const adjusted = value + .85 * (value - sum / Math.max(count,1))
       const level = value > 244 ? 6 : [22,45,74,106,145].filter(t => adjusted > t).length
       // Stagger the cells within each row, moving down the crop in two seconds.
-      const delay = 45 * y + ((x * 37 + y * 13) % 40) * 3
+      const delay = ((x * 37 + y * 13) % 40) * 3
       row += `<rect x="${x * pixel}" y="${y * pixel}" width="${pixel - .4}" height="${pixel - .4}" class="tile tone${level}" style="animation-delay:${delay}ms"/>`
     }
-    rows.push(row)
+    rows.push(`<g style="--row:row${y}">${row}</g>`)
   }
   return rows.join('\n')
+}
+
+function portraitMotion() {
+  // A shared fade hides the tile resets, including the last 117ms of stagger.
+  const rows = Array.from({length:40}, (_,y) => {
+    const start = y * .4
+    return `@keyframes row${y}{${start.toFixed(1)}%{opacity:0}${(start+3.5).toFixed(1)}%,97%{opacity:1}98%,100%{opacity:0}}`
+  })
+  return `${rows.join('\n')}
+@keyframes fade{0%,66%{opacity:1}96%,100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  .portrait{animation:fade 10s ease-in-out infinite}
+  .tile{opacity:0;animation:var(--row) 10s ease-in-out infinite backwards}
+}`
 }
 
 async function get(url) {
@@ -186,14 +201,6 @@ async function publicData() {
   const url = `https://api.github.com/users/${account}`
   const user = await (await get(url)).json()
   if (user.login !== account) throw Error('Unexpected GitHub account')
-  const counts = new Map()
-  for (let page = 1; page <= Math.ceil(user.public_repos / 100); page++) {
-    const repos = await (await get(`${url}/repos?type=owner&per_page=100&page=${page}`)).json()
-    for (const { language, fork, private: hidden } of repos) {
-      if (language && !fork && !hidden) counts.set(language, (counts.get(language) ?? 0) + 1)
-    }
-  }
-  const languages = [...counts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5)
   const calendar = await (await get(`https://github.com/users/${account}/contributions`)).text()
   const days = [...calendar.matchAll(/<td\b[^>]*data-date="([\d-]+)"[^>]*data-level="([0-4])"/g)]
     .map(([, date, level]) => ({date, level: Number(level)})).sort((a,b) => a.date.localeCompare(b.date))
@@ -205,7 +212,7 @@ async function publicData() {
     else if (i !== 364) current = 0 // Today may still be in progress.
     best = Math.max(best, current)
   }
-  return { user, languages, current, best, days }
+  return { user, current, best, days }
 }
 
 function escape(value) {
@@ -239,13 +246,9 @@ function nameplate() {
   ).join('')).join('')
 }
 function hero() {
-  const photo = `<g transform="translate(${width - pad - portraitSize} ${pad})">${portrait()}</g>`
+  const photo = `<g class="portrait" transform="translate(${width - pad - portraitSize} ${pad})">${portrait()}</g>`
   const line = `<text x="${pad}" y="${heroHeight - 46}" font-family="Georgia,serif" font-size="23" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${bio}</text>`
-  // The three dashes share one leading edge and fade into a short tail.
-  const beam = [80, 50, 24].map((length,i) =>
-    `<rect class="beam" x="1.5" y="1.5" width="${width-3}" height="${heroHeight-3}" rx="18.5" pathLength="1000" stroke-dasharray="${length} ${1000-length}" opacity="${[.25,.55,1][i]}" style="animation-delay:-${(80-length)*.008}s"/>`
-  ).join('')
-  return nameplate() + photo + line + beam
+  return nameplate() + photo + line
 }
 function items(values, columns) {
   return values.map((v,i) => {
@@ -274,7 +277,7 @@ function mix(a,b,t) {
   return '#' + rgb(a).map((v,i) => Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,'0')).join('')
 }
 const icons = {
-  stack:[31,0,31,0,31], stats:[1,5,5,21,21], languages:[4,10,17,10,4],
+  stack:[31,0,31,0,31], stats:[1,5,5,21,21],
   streak:[1,3,14,12,16], projects:[24,31,17,17,31], building:[4,14,31,14,4], contact:[31,27,21,17,31]
 }
 // Keep the texture behind the content and inside the rounded paper.
@@ -305,17 +308,11 @@ function card(id, title, height, body) {
 svg{color:${foreground};fill:currentColor;font-family:system-ui,sans-serif}
 .paper{fill:${paper}}.green{fill:${inverted ? foreground : accent}}.serif{font-family:Georgia,serif;font-weight:bold}
 ${id === 'hero' ? tones.map((color,i) => `.tone${i}{fill:${color}}`).join('') : ''}
-@keyframes appear{from{opacity:0}to{opacity:1}}
+${id === 'hero' ? portraitMotion() : `@keyframes appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   .part,.column{animation:appear .3s ease-out backwards}
-}
-${id === 'hero' ? `.beam{fill:none;stroke:${accent};stroke-width:2.5;stroke-linecap:round}
-@keyframes orbit{to{stroke-dashoffset:-1000}}
-@media(prefers-reduced-motion:no-preference){
-  .tile{animation:appear .13s ease-out backwards}
-  .beam{animation:orbit 8s linear infinite}
-}
-@media(prefers-reduced-motion:reduce){.beam{display:none}}` : ''}
+}`}
+
 </style>
 <rect class="paper" width="100%" height="100%" rx="20"/>
 ${paper === accent ? '' : grain(paper === ink)}
@@ -325,19 +322,13 @@ ${heading}${body}
   }
 }
 
-const {user, languages, current, best, days} = await publicData()
+const {user, current, best, days} = await publicData()
 const stats = [['Public repositories', user.public_repos], ['Followers', user.followers], ['Following', user.following]]
 const streak = [['Current streak in days', current], ['Best in the last 365 days', best]]
-const languageRows = languages.length ? languages.map(([lang,n],i) =>
-  reveal(text(lang, pad, 130+i*46, 22) + text(n, 775, 130+i*46, 22) +
-    `<rect class="green" x="350" y="${115+i*46}" width="${380*n/languages[0][1]}" height="14"/>`, (i+1)/languages.length)
-).join('') : reveal(text('No public language data yet.', pad, 130, 23), .5)
 const cards = {
   hero: card('hero',`Aviral Sharma. ${bio}`,heroHeight,hero()),
-  stack: card('stack','Stack',307,items(stack,[0,260,520])),
+  stack: card('stack','Stack',307,items(stack,Array.from({length:4}, (_,i) => i * inner / 4))),
   stats: card('stats','GitHub stats',231,metrics(stats)),
-  languages: card('languages','Top languages',176 + languages.length*46,languageRows +
-    (languages.length ? reveal(text('Primary language by public repository count, excluding forks',pad,130+languages.length*46,19)) : '')),
   streak: card('streak','Contribution streak',358,metrics(streak)+calendarGrid(days)),
   projects: card('projects','Projects',263,items(projects,[0,480])),
   building: card('building','What I am building',252,work.map((line,i) => reveal(text(line,pad,130+38*i,26),.3+i*.3)).join('')),
@@ -349,4 +340,4 @@ for (const dark of [false, true]) {
   mkdirSync(directory, {recursive:true})
   for (const [id,render] of Object.entries(cards)) writeFileSync(`${directory}/${id}.svg`, render(dark))
 }
-console.log('Built', Object.keys(cards).length, 'cards in light and dark', {stats,languages,streak})
+console.log('Built', Object.keys(cards).length, 'cards in light and dark', {stats,streak})

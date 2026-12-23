@@ -7,19 +7,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stack.svg">
-  <img src="assets/stack.svg" width="860" alt="Stack • GitHub, Node, Python, Vercel, Codex, Claude Code, Jev, Lovable, n8n, Notion, Figma, Google AI Studio">
+  <img src="assets/stack.svg" width="860" alt="Stack • GitHub, Node, Python, Vercel, Codex, Claude Code, ChatGPT, Claude, Gemini, Perplexity, Jev, Lovable, n8n, Notion, Figma, Google AI Studio">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stats.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stats.svg">
   <img src="assets/stats.svg" width="860" alt="Public GitHub repositories, followers and following">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/languages.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/languages.svg">
-  <img src="assets/languages.svg" width="860" alt="Top languages by public repository count">
 </picture>
 
 <picture>

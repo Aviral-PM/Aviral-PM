@@ -60,16 +60,16 @@
   <img src="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake.svg" width="860" alt="Snake moving through my GitHub contributions">
 </picture>
 
-I’m Aviral Sharma, an AI product manager. I build tools that turn research into product requirements and test how well AI systems work.
+I’m Aviral Sharma, an AI product manager building tools to turn research into requirements and test AI systems.
 
 ## Projects
 
-- **Brahman OS** drafts and checks product requirements. In an internal study it flagged 11 of 12 flawed drafts and gave no verdict on the last.
-- **[NASA report search (nasa-rag)](https://github.com/Aviral-PM/nasa-rag)** found the right PDF page for 24/24 answerable questions in a held-out test, answered 23 with evidence and declined all 10 unanswerable questions.
-- **Ontology layer** links evidence across NASA reports. It gave complete answers to 11/16 two-page questions, compared with 12/16 for question splitting alone.
-- **Spec-first coding** compares code generated from specs and short briefs. Across 13 seeds, specs raised Gemma’s test pass rate by 19.71 percentage points and lowered Qwen’s by 1.12 points.
-- **ApproveOps** requires signed approval to publish a document. It passed all 63 checks, blocking 52 attempts and allowing 11.
-- **MeshMCP** coordinates orders across MCP servers. After a rollback failed, a recovery run cleared the remaining invoice in 97.51 ms.
+- **Brahman OS** drafts and checks product requirements. It flagged 11/12 flawed drafts in an internal study.
+- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** found 24/24 NASA pages in held-out tests, gave 23 supported answers and declined all 10 unanswerable queries.
+- **Ontology layer** linked NASA pages to answer 11/16 questions in full. Question splitting alone answered 12/16.
+- **Spec-first coding** raised Gemma’s pass rate by 19.71 percentage points and cut Qwen’s by 1.12 across 13 seeds.
+- **ApproveOps** checks signed approvals before publishing. It passed all 63 tests, blocking 52 attempts and allowing 11.
+- **MeshMCP** runs orders across MCP servers. After a failed rollback, it cleared a stuck invoice in 97.51 ms.
 
 ## What I shipped
 

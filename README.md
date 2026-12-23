@@ -1,4 +1,10 @@
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/start.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/start.svg">
+  <img src="assets/start.svg" width="860" alt="Start Here. I’m an AI product manager. Brahman OS, an operating system for product work. Six projects, including ApproveOps and MeshMCP. Open a GitHub issue using the contact card below. See “What I shipped” below for my latest updates.">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero.svg">
   <img src="assets/hero.svg" width="860" alt="Aviral Sharma. AI product manager building Brahman OS, an operating system for product work.">
@@ -7,7 +13,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/stack.svg">
-  <img src="assets/stack.svg" width="860" alt="Stack • GitHub, Node, Python, Vercel, Codex, Claude Code, ChatGPT, Claude, Gemini, Perplexity, Jev, Lovable, n8n, Notion, Figma, Google AI Studio">
+  <img src="assets/stack.svg" width="860" alt="Stack • GitHub, Node, Python, Vercel, Codex, Claude Code, ChatGPT, Claude, Gemini, Perplexity, Jev, Lovable, n8n, Notion, Figma, Google AI Studio. In 2026 I am learning agent evaluation, retrieval, and multi-agent orchestration.">
 </picture>
 
 <picture>
@@ -25,13 +31,19 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects.svg">
-  <img src="assets/projects.svg" width="860" alt="Projects • Retrieval-augmented knowledge base, Ontology layer, Spec-first coding, ApproveOps, MeshMCP, Brahman OS">
+  <img src="assets/projects.svg" width="860" alt="Projects • Brahman OS. A PM operating system with Markdown skills and a runner for the full pipeline. Retrieval-augmented knowledge base, Ontology layer, Spec-first coding, ApproveOps, MeshMCP">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/building.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/building.svg">
   <img src="assets/building.svg" width="860" alt="building Brahman OS, a PM operating system where each agent is a markdown skill in a repo and a small runner executes the pipeline end to end.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/feed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/feed.svg">
+  <img src="assets/feed.svg" width="860" alt="What I shipped. My three most recent updates, newest first.">
 </picture>
 
 <a href="https://github.com/Aviral-PM/Aviral-PM/issues/new">

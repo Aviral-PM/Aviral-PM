@@ -14,7 +14,16 @@ const stack = ['GitHub', 'Node', 'Python', 'Vercel', 'Codex', 'Claude Code',
   'ChatGPT', 'Claude', 'Gemini', 'Perplexity',
   'Jev', 'Lovable', 'n8n', 'Notion', 'Figma', 'Google AI Studio']
 const projects = ['Retrieval-augmented knowledge base', 'Ontology layer',
-  'Spec-first coding', 'ApproveOps', 'MeshMCP', 'Brahman OS']
+  'Spec-first coding', 'ApproveOps', 'MeshMCP']
+const projectSummary = 'A PM operating system with Markdown skills and a runner for the full pipeline.'
+const learning = 'In 2026 I am learning agent evaluation, retrieval, and multi-agent orchestration.'
+const guide = [
+  ["What I do","I’m an AI product manager."],
+  ["The system I am building","Brahman OS, an operating system for product work."],
+  ["The projects","Six projects, including ApproveOps and MeshMCP."],
+  ["How to reach me","Open a GitHub issue using the contact card below."],
+  ["Where to read my work","See “What I shipped” below for my latest updates."]
+]
 const work = [
   'building Brahman OS, a PM operating system where each',
   'agent is a markdown skill in a repo and a small runner',
@@ -257,6 +266,60 @@ function items(values, columns) {
       text(v, x+22, y, 22), (i+1)/values.length)
   }).join('')
 }
+function rule(y) {
+  return `<rect x="${pad}" y="${y}" width="${inner}" height="1" opacity=".15"/>`
+}
+
+function flagship() {
+  const lead = text('Brahman OS',pad,130,31,'serif') + text(projectSummary,pad,167,20)
+  const names = projects.map((name,i) =>
+    reveal(text(name,pad,232 + i*37,22), (i+1)/projects.length)
+  ).join('')
+  return reveal(lead + rule(195), .1) + names
+}
+
+function feed() {
+  const entries = JSON.parse(readFileSync('changelog.json','utf8'))
+  if (!Array.isArray(entries) || entries.length < 3) throw Error('Expected at least three changelog entries')
+  for (const entry of entries) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entry?.date) || !Number.isFinite(Date.parse(entry.date)) ||
+        new Date(entry.date).toISOString().slice(0,10) !== entry.date ||
+        typeof entry.title !== 'string' || !entry.title.trim())
+      throw Error('Each changelog entry needs a YYYY-MM-DD date and a title')
+  }
+  // Prepend new entries. Stable sorting keeps the newest first on the same day.
+  const recent = entries.sort((a,b) => b.date.localeCompare(a.date)).slice(0,3)
+  const format = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'})
+  let y = 124
+  const rows = recent.map(({date,title},i) => {
+    const lines = ['']
+    for (const word of title.trim().split(/\s+/)) {
+      const next = (lines.at(-1) + ' ' + word).trim()
+      if (next.length > 54) lines.push(word)
+      else lines[lines.length-1] = next
+    }
+    const stamp = text(format.format(new Date(date)),pad,y,20,'serif')
+    const content = lines.map((line,j) => text(line,pad+170,y+30*j,21)).join('')
+    y += 30*(lines.length-1) + 58
+    return reveal(stamp + content + (i < 2 ? rule(y-35) : ''), (i+1)/3)
+  })
+  return card('feed','What I shipped',y-12,rows.join(''))
+}
+
+function startHere() {
+  return guide.map(([topic,detail],i) => {
+    const y = 118 + 38*i
+    return reveal(text(i+1,pad,y,19,'serif') + text(topic,pad+34,y,19,'serif') +
+      text(detail,pad+300,y,19) + (i < guide.length-1 ? rule(y+13) : ''), (i+1)/guide.length)
+  }).join('')
+}
+
+function stackCard() {
+  const grid = items(stack,Array.from({length:4}, (_,i) => i * inner / 4))
+  const note = `<text x="${pad}" y="329" font-family="Georgia,serif" font-size="22" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${escape(learning)}</text>`
+  return grid + reveal(rule(290) + note, 1)
+}
+
 function metrics(values) {
   return values.map(([label,n],i) => {
     const x = pad + i * inner / values.length
@@ -277,6 +340,7 @@ function mix(a,b,t) {
   return '#' + rgb(a).map((v,i) => Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,'0')).join('')
 }
 const icons = {
+  start:[4,2,31,2,4], feed:[10,31,17,21,31],
   stack:[31,0,31,0,31], stats:[1,5,5,21,21],
   streak:[1,3,14,12,16], projects:[24,31,17,17,31], building:[4,14,31,14,4], contact:[31,27,21,17,31]
 }
@@ -326,12 +390,14 @@ const {user, current, best, days} = await publicData()
 const stats = [['Public repositories', user.public_repos], ['Followers', user.followers], ['Following', user.following]]
 const streak = [['Current streak in days', current], ['Best in the last 365 days', best]]
 const cards = {
+  start: card('start','Start Here',316,startHere()),
   hero: card('hero',`Aviral Sharma. ${bio}`,heroHeight,hero()),
-  stack: card('stack','Stack',307,items(stack,Array.from({length:4}, (_,i) => i * inner / 4))),
+  stack: card('stack','Stack',375,stackCard()),
   stats: card('stats','GitHub stats',231,metrics(stats)),
   streak: card('streak','Contribution streak',358,metrics(streak)+calendarGrid(days)),
-  projects: card('projects','Projects',263,items(projects,[0,480])),
+  projects: card('projects','Projects',426,flagship()),
   building: card('building','What I am building',252,work.map((line,i) => reveal(text(line,pad,130+38*i,26),.3+i*.3)).join('')),
+  feed: feed(),
   contact: card('contact','How to reach me',179,reveal(text('Open an issue on GitHub',pad,132,26) +
     squares([31,3,5,9,16],790,105,6,1),.5))
 }

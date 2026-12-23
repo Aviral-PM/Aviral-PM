@@ -9,7 +9,8 @@ const account = 'Aviral-PM'
 const width = 860, pad = 40, inner = width - 2 * pad
 const bio = 'AI product manager building Brahman OS, an operating system for product work.'
 const unit = 4, pixel = 2 * unit, portraitSize = 40 * pixel
-const heroHeight = pad + portraitSize + 100
+const lineHeight = 30
+const heroHeight = pad + portraitSize + 100 + lineHeight
 const stack = ['GitHub', 'Node', 'Python', 'Vercel', 'Codex', 'Claude Code',
   'ChatGPT', 'Claude', 'Gemini', 'Perplexity',
   'Jev', 'Lovable', 'n8n', 'Notion', 'Figma', 'Google AI Studio']
@@ -237,8 +238,56 @@ function escape(value) {
 function reveal(content, phase = 0) {
   return `<g class="part" style="animation-delay:${(phase * .45).toFixed(2)}s">${content}</g>`
 }
-function text(value, x, y, size, cls = '') {
-  return `<text x="${x}" y="${y}" font-size="${size}" class="${cls}">${escape(value)}</text>`
+// Glyph advances in thousandths of an em, measured with CoreText for our
+// existing faces. Printable ASCII, then ’ “ ”. Use unkerned widths so the
+// check runs identically on macOS and the Node-only GitHub runner.
+const advances = {
+  sans: [229,276,427,605,605,852,677,262,339,339,422,605,242,437,242,280,606,441,572,597,611,589,615,546,606,615,242,242,605,605,605,489,883,642,618,688,690,561,537,714,708,233,504,616,533,840,708,739,593,739,613,602,594,704,639,933,644,621,626,339,280,339,605,542,488,514,571,517,571,528,319,566,551,214,213,501,215,823,542,547,566,566,331,481,319,542,499,732,483,501,490,339,224,339,605,242,397,397],
+  book: [241,331,412,643,610,817,710,215,375,375,472,643,270,374,270,469,614,430,559,552,565,528,566,502,596,566,312,312,643,643,643,479,929,671,654,642,749,653,599,725,815,390,518,694,604,927,767,744,610,744,702,561,619,756,667,976,710,615,602,375,469,375,643,643,500,504,560,454,574,483,325,509,582,293,292,536,286,881,591,539,571,560,410,432,345,575,497,737,505,492,444,430,375,430,643,227,410,410],
+  serif: [254,376,510,703,641,879,799,269,447,447,482,703,328,379,328,472,701,490,626,625,649,599,648,554,676,648,367,367,703,703,703,548,967,758,757,715,834,721,671,807,913,446,595,817,686,1023,839,820,701,820,797,649,684,833,762,1126,809,732,689,447,472,447,703,703,500,596,646,531,663,572,393,577,680,354,346,632,344,1016,690,636,658,648,520,513,397,677,567,863,588,562,525,500,388,500,703,269,519,519]
+}
+
+function measure(value, size, face = 'sans') {
+  let sum = 0
+  for (const c of String(value)) {
+    const n = c.codePointAt(0)
+    const index = n >= 32 && n <= 126 ? n - 32 : {8217:95,8220:96,8221:97}[n]
+    sum += advances[face][index] ?? 1100
+  }
+  return Math.ceil(sum * size / 1000)
+}
+
+// Check the generated markup before writing any files. Explicit right edges
+// reserve space for adjacent columns, icons and gaps, not just the card edge.
+function checkWidths(id, theme, svg, errors) {
+  let count = 0
+  function check(label, x, length, end) {
+    const available = Math.min(end, width - pad) - x
+    count++
+    if (x < pad || !Number.isFinite(length + available) || length > available)
+      errors.push(theme + '/' + id + ' "' + label + '": ' + length + 'px exceeds ' + available + 'px available')
+  }
+  if (id === 'hero') {
+    // Six pixel letters per row, five squares per letter and a one-square gap.
+    for (const word of nameRows)
+      check(word, pad, (6 * word.length - 1) * 3 * unit - 2, width - pad - portraitSize)
+  }
+  for (const m of svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)) {
+    const attrs = Object.fromEntries([...m[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(a => [a[1],a[2]]))
+    const value = m[2].replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
+    const face = attrs.class === 'serif' ? 'serif' : attrs['font-family'] ? 'book' : 'sans'
+    const natural = measure(value, Number(attrs['font-size']), face)
+    check(value, Number(attrs.x), Math.max(natural, Number(attrs.textLength ?? 0)), Number(attrs['data-end'] ?? width - pad))
+  }
+  if (count !== (svg.match(/<text\b/g) ?? []).length + (id === 'hero' ? nameRows.length : 0))
+    throw Error(theme + '/' + id + ': unmeasured text in ' + svg.match(/<text\b[^>]*>.*?<\/text>/g))
+  return count
+}
+
+function text(value, x, y, size, cls = '', end = width - pad, lockWidth = false) {
+  // Keep Start Here columns aligned even when Georgia falls back to another font.
+  const fixed = lockWidth ? ` textLength="${measure(value,size,cls || 'sans')}" lengthAdjust="spacingAndGlyphs"` : ''
+  return `<text x="${x}" y="${y}" font-size="${size}" class="${cls}"${fixed} data-end="${end}">${escape(value)}</text>`
 }
 function squares(rows, x, y, step, gap) {
   let path = ''
@@ -249,6 +298,7 @@ function squares(rows, x, y, step, gap) {
   })
   return `<path class="green" d="${path}"/>`
 }
+const nameRows = ['AVIRAL','SHARMA']
 function nameplate() {
   const letters = {
     A:[14,17,17,31,17,17,17], V:[17,17,17,17,17,10,4], I:[31,4,4,4,4,4,31],
@@ -257,20 +307,28 @@ function nameplate() {
   }
   const pitch = 3 * unit
   const firstRow = pad + (portraitSize - 16 * pitch) / 2
-  return ['AVIRAL','SHARMA'].map((word,line) => [...word].map((c,i) =>
+  return nameRows.map((word,line) => [...word].map((c,i) =>
     squares(letters[c], pad + 6*pitch*i, firstRow + 9*pitch*line, pitch, 2)
   ).join('')).join('')
 }
+// Break at the clause boundary instead of relying on SVG text compression.
+function twoLines(value, y, size) {
+  const split = value.indexOf(', ') + 1
+  if (!split) throw Error('Missing line break in ' + value)
+  return [value.slice(0,split),value.slice(split+1)].map((line,i) =>
+    `<text x="${pad}" y="${y+i*lineHeight}" font-family="Georgia,serif" font-size="${size}">${escape(line)}</text>`
+  ).join('')
+}
+
 function hero() {
   const photo = `<g class="portrait" transform="translate(${width - pad - portraitSize} ${pad})">${portrait()}</g>`
-  const line = `<text x="${pad}" y="${heroHeight - 46}" font-family="Georgia,serif" font-size="23" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${bio}</text>`
-  return nameplate() + photo + line
+  return nameplate() + photo + twoLines(bio,heroHeight-46-lineHeight,23)
 }
 function items(values, columns) {
   return values.map((v,i) => {
     const x = pad + columns[i % columns.length], y = 129 + Math.floor(i/columns.length)*44
     return reveal(`<rect class="green" x="${x}" y="${y-13}" width="9" height="9"/>` +
-      text(v, x+22, y, 22), (i+1)/values.length)
+      text(v, x+22, y, 22, '', x + inner / columns.length - 6), (i+1)/values.length)
   }).join('')
 }
 function rule(y) {
@@ -305,7 +363,7 @@ function feed() {
       if (next.length > 54) lines.push(word)
       else lines[lines.length-1] = next
     }
-    const stamp = text(format.format(new Date(date)),pad,y,20,'serif')
+    const stamp = text(format.format(new Date(date)),pad,y,20,'serif',pad+170-16)
     const content = lines.map((line,j) => text(line,pad+170,y+30*j,21)).join('')
     y += 30*(lines.length-1) + 58
     return reveal(stamp + content + (i < 2 ? rule(y-35) : ''), (i+1)/3)
@@ -314,23 +372,28 @@ function feed() {
 }
 
 function startHere() {
+  const labelX = pad + 34
+  const labelWidth = Math.max(...guide.map(([topic]) => measure(topic,19,'serif')))
+  const valueX = labelX + labelWidth + 32
   return guide.map(([topic,detail],i) => {
     const y = 118 + 38*i
-    return reveal(text(i+1,pad,y,19,'serif') + text(topic,pad+34,y,19,'serif') +
-      text(detail,pad+300,y,19) + (i < guide.length-1 ? rule(y+13) : ''), (i+1)/guide.length)
+    return reveal(text(i+1,pad,y,19,'serif',labelX-8) +
+      text(topic,labelX,y,19,'serif',valueX-24,true) +
+      text(detail,valueX,y,19,'',width-pad,true) + (i < guide.length-1 ? rule(y+13) : ''), (i+1)/guide.length)
   }).join('')
 }
 
 function stackCard() {
   const grid = items(stack,Array.from({length:4}, (_,i) => i * inner / 4))
-  const note = `<text x="${pad}" y="329" font-family="Georgia,serif" font-size="22" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${escape(learning)}</text>`
+  const note = twoLines(learning,329,22)
   return grid + reveal(rule(290) + note, 1)
 }
 
 function metrics(values) {
   return values.map(([label,n],i) => {
     const x = pad + i * inner / values.length
-    return reveal(text(n, x, 151, 54, 'serif') + text(label, x, 185, 21), .25 + .2*i)
+    const end = x + inner / values.length - 16
+    return reveal(text(n, x, 151, 54, 'serif',end) + text(label, x, 185, 21,'',end), .25 + .2*i)
   }).join('')
 }
 function calendarGrid(days) {
@@ -399,18 +462,33 @@ const streak = [['Current streak in days', current], ['Best in the last 365 days
 const cards = {
   start: card('start','Start Here',316,startHere()),
   hero: card('hero',`Aviral Sharma. ${bio}`,heroHeight,hero()),
-  stack: card('stack','Stack',375,stackCard()),
+  stack: card('stack','Stack',375+lineHeight,stackCard()),
   stats: card('stats','GitHub stats',231,metrics(stats)),
   streak: card('streak','Contribution streak',358,metrics(streak)+calendarGrid(days)),
   projects: card('projects','Projects',426,flagship()),
   building: card('building','What I am building',252,work.map((line,i) => reveal(text(line,pad,130+38*i,26),.3+i*.3)).join('')),
   feed: feed(),
-  contact: card('contact','How to reach me',179,reveal(text('Open an issue on GitHub',pad,132,26) +
+  contact: card('contact','How to reach me',179,reveal(text('Open an issue on GitHub',pad,132,26,'',790-16) +
     squares([31,3,5,9,16],790,105,6,1),.5))
 }
+const outputs = [], errors = []
 for (const dark of [false, true]) {
+  const theme = dark ? 'dark' : 'light'
   const directory = dark ? 'assets/dark' : 'assets'
-  mkdirSync(directory, {recursive:true})
-  for (const [id,render] of Object.entries(cards)) writeFileSync(`${directory}/${id}.svg`, render(dark))
+  let count = 0
+  const before = errors.length
+  for (const [id,render] of Object.entries(cards)) {
+    const svg = render(dark)
+    count += checkWidths(id, theme, svg, errors)
+    outputs.push([`${directory}/${id}.svg`, svg.replace(/ data-end="[^"]*"/g,'')])
+  }
+  console.log(`${theme}: ${Object.keys(cards).length} cards, ${count} strings, ${errors.length-before} overflows`)
 }
-console.log('Built', Object.keys(cards).length, 'cards in light and dark', {stats,streak})
+if (errors.length) {
+  console.error(errors.join('\n'))
+  process.exit(1)
+}
+console.log('PASS: all text fits its column and the 40px card padding.')
+mkdirSync('assets/dark', {recursive:true})
+for (const [file, svg] of outputs) writeFileSync(file, svg)
+console.log('Built', outputs.length, 'SVGs.')

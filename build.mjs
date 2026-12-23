@@ -194,13 +194,20 @@ function portraitMotion() {
 }
 
 async function get(url) {
+  // Use the workflow's default token only for GitHub REST requests.
+  const headers = {}
+  if (new URL(url).origin === 'https://api.github.com' && process.env.GITHUB_ACTIONS && process.env.GITHUB_TOKEN)
+    headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN
   for (let i = 0; i < 3; i++) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(15000) })
+      const response = await fetch(url, { headers, signal: AbortSignal.timeout(15000) })
       if (!response.ok) throw Error(`GitHub returned ${response.status} for ${url}`)
       return response
     } catch (error) {
-      if (i === 2) throw error
+      if (i === 2) {
+        if (process.env.GITHUB_ACTIONS) console.error('::error::GitHub request failed for ' + url + ' (' + error.message + ')')
+        throw error
+      }
       await wait(1500 * (i + 1))
     }
   }

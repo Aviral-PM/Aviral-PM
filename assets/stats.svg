@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="231" viewBox="0 0 860 231" role="img">
+<title>GitHub stats</title>
+<style>
+svg{color:#14120F;fill:currentColor;font-family:system-ui,sans-serif}
+.paper{fill:#F7F4EC}.green{fill:#4A7A3A}.serif{font-family:Georgia,serif;font-weight:bold}
+.tone0{fill:#14120F}.tone1{fill:#26351d}.tone2{fill:#38572c}
+.tone3{fill:#4A7A3A}.tone4{fill:#84a375}.tone5{fill:#bdcbb1}.tone6{fill:#F7F4EC}
+@media(prefers-color-scheme:dark){svg{color:#F7F4EC}.paper,.tone6{fill:#14120F}
+.tone0{fill:#26351e}.tone1{fill:#324b27}.tone2{fill:#3e6230}}
+@keyframes build{0%,100%{opacity:0;transform:translateY(5px)}6%,92%{opacity:1;transform:none}98%{opacity:0;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){.part{animation:build 12s ease-in-out infinite}}
+</style>
+<rect class="paper" width="100%" height="100%" rx="20"/>
+<g class="part" style="animation-delay:-2.00s"><path class="green" d="M64 44h5v5h-5ZM52 50h5v5h-5ZM64 50h5v5h-5ZM52 56h5v5h-5ZM64 56h5v5h-5ZM40 62h5v5h-5ZM52 62h5v5h-5ZM64 62h5v5h-5ZM40 68h5v5h-5ZM52 68h5v5h-5ZM64 68h5v5h-5Z"/><text x="88" y="70" font-size="36" class="serif">GitHub stats</text></g><g class="part" style="animation-delay:-1.70s"><text x="40" y="151" font-size="54" class="serif">0</text><text x="40" y="185" font-size="21" class="">Public repositories</text></g><g class="part" style="animation-delay:-1.46s"><text x="300" y="151" font-size="54" class="serif">0</text><text x="300" y="185" font-size="21" class="">Followers</text></g><g class="part" style="animation-delay:-1.22s"><text x="560" y="151" font-size="54" class="serif">0</text><text x="560" y="185" font-size="21" class="">Following</text></g>
+</svg>

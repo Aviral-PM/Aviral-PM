@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="286" viewBox="0 0 860 286" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="286" viewBox="0 0 860 286" preserveAspectRatio="none" role="img">
 <title>What I shipped</title>
 <style>
 svg{color:#14120F;fill:currentColor;font-family:system-ui,sans-serif}
-.paper{fill:#F7F4EC}.green{fill:#4A7A3A}.serif{font-family:Georgia,serif;font-weight:bold}
-
+.serif,.book{font-family:Georgia,serif}.serif{font-weight:bold}
+.marker{fill:#4A7A3A}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   .part,.column{animation:appear .3s ease-out backwards}
 }
-
 </style>
-<rect class="paper" width="100%" height="100%" rx="20"/>
+<rect width="100%" height="100%" fill="#F7F4EC" shape-rendering="crispEdges"/>
 <defs>
 <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="12"/>
@@ -18,6 +17,7 @@ svg{color:#14120F;fill:currentColor;font-family:system-ui,sans-serif}
   <feComposite in2="SourceGraphic" operator="in"/>
 </filter>
 </defs>
-<rect width="100%" height="100%" rx="20" filter="url(#grain)" opacity="0.08"/>
-<g class="part" style="animation-delay:0.00s"><path class="green" d="M46 44h5v5h-5ZM58 44h5v5h-5ZM40 50h5v5h-5ZM46 50h5v5h-5ZM52 50h5v5h-5ZM58 50h5v5h-5ZM64 50h5v5h-5ZM40 56h5v5h-5ZM64 56h5v5h-5ZM40 62h5v5h-5ZM52 62h5v5h-5ZM64 62h5v5h-5ZM40 68h5v5h-5ZM46 68h5v5h-5ZM52 68h5v5h-5ZM58 68h5v5h-5ZM64 68h5v5h-5Z"/><text x="88" y="70" font-size="36" class="serif">What I shipped</text></g><g class="part" style="animation-delay:0.15s"><text x="40" y="124" font-size="20" class="serif">23 Dec 2026</text><text x="210" y="124" font-size="21" class="">Added a 10-second loop to my pixel portrait.</text><rect x="40" y="147" width="780" height="1" opacity=".15"/></g><g class="part" style="animation-delay:0.30s"><text x="40" y="182" font-size="20" class="serif">23 Dec 2026</text><text x="210" y="182" font-size="21" class="">Combined my name and portrait into one profile card.</text><rect x="40" y="205" width="780" height="1" opacity=".15"/></g><g class="part" style="animation-delay:0.45s"><text x="40" y="240" font-size="20" class="serif">23 Dec 2026</text><text x="210" y="240" font-size="21" class="">Added a dark version of every profile card.</text></g>
+<rect width="100%" height="100%" filter="url(#grain)" opacity="0.035"/>
+<path d="M1 0V286M859 0V286" fill="none" stroke="currentColor" stroke-width="2" opacity=".42"/>
+<g class="part" style="animation-delay:0.00s"><g class="marker" aria-label="07"><path d="M40 48h3.4v3.4h-3.4ZM44 48h3.4v3.4h-3.4ZM48 48h3.4v3.4h-3.4ZM40 52h3.4v3.4h-3.4ZM48 52h3.4v3.4h-3.4ZM40 56h3.4v3.4h-3.4ZM48 56h3.4v3.4h-3.4ZM40 60h3.4v3.4h-3.4ZM48 60h3.4v3.4h-3.4ZM40 64h3.4v3.4h-3.4ZM44 64h3.4v3.4h-3.4ZM48 64h3.4v3.4h-3.4Z"/><path d="M56 48h3.4v3.4h-3.4ZM60 48h3.4v3.4h-3.4ZM64 48h3.4v3.4h-3.4ZM64 52h3.4v3.4h-3.4ZM60 56h3.4v3.4h-3.4ZM60 60h3.4v3.4h-3.4ZM60 64h3.4v3.4h-3.4Z"/></g><text x="89" y="72" font-size="36" textLength="283" lengthAdjust="spacingAndGlyphs" class="serif">What I shipped</text></g><g class="part" style="animation-delay:0.15s"><text x="40" y="124" font-size="20" textLength="126" lengthAdjust="spacingAndGlyphs" class="serif">23 Dec 2026</text><text x="210" y="124" font-size="21" textLength="402" lengthAdjust="spacingAndGlyphs" class="sans">Added a 10-second loop to my pixel portrait.</text><rect x="40" y="147" width="780" height="1" opacity=".15"/></g><g class="part" style="animation-delay:0.30s"><text x="40" y="182" font-size="20" textLength="126" lengthAdjust="spacingAndGlyphs" class="serif">23 Dec 2026</text><text x="210" y="182" font-size="21" textLength="482" lengthAdjust="spacingAndGlyphs" class="sans">Combined my name and portrait into one profile card.</text><rect x="40" y="205" width="780" height="1" opacity=".15"/></g><g class="part" style="animation-delay:0.45s"><text x="40" y="240" font-size="20" textLength="126" lengthAdjust="spacingAndGlyphs" class="serif">23 Dec 2026</text><text x="210" y="240" font-size="21" textLength="383" lengthAdjust="spacingAndGlyphs" class="sans">Added a dark version of every profile card.</text></g>
 </svg>

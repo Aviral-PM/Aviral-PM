@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="179" viewBox="0 0 860 179" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="179" viewBox="0 0 860 179" preserveAspectRatio="none" role="img">
 <title>How to reach me</title>
 <style>
 svg{color:#F7F4EC;fill:currentColor;font-family:system-ui,sans-serif}
-.paper{fill:#14120F}.green{fill:#4A7A3A}.serif{font-family:Georgia,serif;font-weight:bold}
-
+.serif,.book{font-family:Georgia,serif}.serif{font-weight:bold}
+.marker{fill:#4A7A3A}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   .part,.column{animation:appear .3s ease-out backwards}
 }
-
 </style>
-<rect class="paper" width="100%" height="100%" rx="20"/>
+<rect width="100%" height="100%" fill="#14120F" shape-rendering="crispEdges"/>
 <defs>
 <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="12"/>
@@ -18,6 +17,7 @@ svg{color:#F7F4EC;fill:currentColor;font-family:system-ui,sans-serif}
   <feComposite in2="SourceGraphic" operator="in"/>
 </filter>
 </defs>
-<rect width="100%" height="100%" rx="20" filter="url(#grain)" opacity="0.045"/>
-<g class="part" style="animation-delay:0.00s"><path class="green" d="M40 44h5v5h-5ZM46 44h5v5h-5ZM52 44h5v5h-5ZM58 44h5v5h-5ZM64 44h5v5h-5ZM40 50h5v5h-5ZM46 50h5v5h-5ZM58 50h5v5h-5ZM64 50h5v5h-5ZM40 56h5v5h-5ZM52 56h5v5h-5ZM64 56h5v5h-5ZM40 62h5v5h-5ZM64 62h5v5h-5ZM40 68h5v5h-5ZM46 68h5v5h-5ZM52 68h5v5h-5ZM58 68h5v5h-5ZM64 68h5v5h-5Z"/><text x="88" y="70" font-size="36" class="serif">How to reach me</text></g><g class="part" style="animation-delay:0.23s"><text x="40" y="132" font-size="26" class="">Open an issue on GitHub</text><path class="green" d="M790 105h5v5h-5ZM796 105h5v5h-5ZM802 105h5v5h-5ZM808 105h5v5h-5ZM814 105h5v5h-5ZM808 111h5v5h-5ZM814 111h5v5h-5ZM802 117h5v5h-5ZM814 117h5v5h-5ZM796 123h5v5h-5ZM814 123h5v5h-5ZM790 129h5v5h-5Z"/></g>
+<rect width="100%" height="100%" filter="url(#grain)" opacity="0.02"/>
+<path d="M1 0V179M859 0V179" fill="none" stroke="currentColor" stroke-width="2" opacity=".42"/><rect x="40" y="0" width="780" height="1" opacity=".15"/>
+<g class="part" style="animation-delay:0.00s"><g class="marker" aria-label="08"><path d="M40 48h3.4v3.4h-3.4ZM44 48h3.4v3.4h-3.4ZM48 48h3.4v3.4h-3.4ZM40 52h3.4v3.4h-3.4ZM48 52h3.4v3.4h-3.4ZM40 56h3.4v3.4h-3.4ZM48 56h3.4v3.4h-3.4ZM40 60h3.4v3.4h-3.4ZM48 60h3.4v3.4h-3.4ZM40 64h3.4v3.4h-3.4ZM44 64h3.4v3.4h-3.4ZM48 64h3.4v3.4h-3.4Z"/><path d="M56 48h3.4v3.4h-3.4ZM60 48h3.4v3.4h-3.4ZM64 48h3.4v3.4h-3.4ZM56 52h3.4v3.4h-3.4ZM64 52h3.4v3.4h-3.4ZM56 56h3.4v3.4h-3.4ZM60 56h3.4v3.4h-3.4ZM64 56h3.4v3.4h-3.4ZM56 60h3.4v3.4h-3.4ZM64 60h3.4v3.4h-3.4ZM56 64h3.4v3.4h-3.4ZM60 64h3.4v3.4h-3.4ZM64 64h3.4v3.4h-3.4Z"/></g><text x="89" y="72" font-size="36" textLength="313" lengthAdjust="spacingAndGlyphs" class="serif">How to reach me</text></g><g class="part" style="animation-delay:0.23s"><text x="40" y="132" font-size="26" textLength="280" lengthAdjust="spacingAndGlyphs" class="sans">Open an issue on GitHub</text><path d="M790 105h5v5h-5ZM796 105h5v5h-5ZM802 105h5v5h-5ZM808 105h5v5h-5ZM814 105h5v5h-5ZM808 111h5v5h-5ZM814 111h5v5h-5ZM802 117h5v5h-5ZM814 117h5v5h-5ZM796 123h5v5h-5ZM814 123h5v5h-5ZM790 129h5v5h-5Z"/></g>
 </svg>

@@ -59,3 +59,22 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake.svg">
   <img src="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake.svg" width="860" alt="Snake moving through my GitHub contributions">
 </picture>
+
+I’m Aviral Sharma, an AI product manager. I build tools that turn research into product requirements and test how well AI systems work.
+
+## Projects
+
+- **Brahman OS** drafts and checks product requirements. In an internal study it flagged 11 of 12 flawed drafts and gave no verdict on the last.
+- **[NASA report search (nasa-rag)](https://github.com/Aviral-PM/nasa-rag)** found the right PDF page for 24/24 answerable questions in a held-out test, answered 23 with evidence and declined all 10 unanswerable questions.
+- **Ontology layer** links evidence across NASA reports. It gave complete answers to 11/16 two-page questions, compared with 12/16 for question splitting alone.
+- **Spec-first coding** compares code generated from specs and short briefs. Across 13 seeds, specs raised Gemma’s test pass rate by 19.71 percentage points and lowered Qwen’s by 1.12 points.
+- **ApproveOps** requires signed approval to publish a document. It passed all 63 checks, blocking 52 attempts and allowing 11.
+- **MeshMCP** coordinates orders across MCP servers. After a rollback failed, a recovery run cleared the remaining invoice in 97.51 ms.
+
+## What I shipped
+
+- **24 Dec 2026** · Published nasa-rag with 23/23 valid test citations.
+- **23 Dec 2026** · MeshMCP cleared a stuck invoice in 97.51 ms.
+- **23 Dec 2026** · ApproveOps published once in 12 concurrent attempts.
+
+[Reach me through GitHub Issues](https://github.com/Aviral-PM/Aviral-PM/issues).

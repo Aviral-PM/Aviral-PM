@@ -257,17 +257,20 @@ const icons = {
   stack:[31,0,31,0,31], stats:[1,5,5,21,21], languages:[4,10,17,10,4],
   streak:[1,3,14,12,16], projects:[24,31,17,17,31], building:[4,14,31,14,4], contact:[31,27,21,17,31]
 }
-function card(id, title, height, body, alt = title) {
+function card(id, title, height, body) {
   const heading = icons[id] ? reveal(squares(icons[id], pad, pad+4, 6, 1) + text(title, pad+48, pad+30, 36, 'serif')) : ''
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
-<title>${escape(alt)}</title>
+  return dark => {
+    const paper = dark ? ink : cream
+    const foreground = dark ? cream : ink
+    const shadows = dark ? [.34, .55, .77] : [0, 1/3, 2/3]
+    const tones = [...shadows.map(t => mix(ink,accent,t)), accent,
+      mix(accent,cream,1/3), mix(accent,cream,2/3), paper]
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
+<title>${escape(title)}</title>
 <style>
-svg{color:${ink};fill:currentColor;font-family:system-ui,sans-serif}
-.paper{fill:${cream}}.green{fill:${accent}}.serif{font-family:Georgia,serif;font-weight:bold}
-.tone0{fill:${ink}}.tone1{fill:${mix(ink,accent,1/3)}}.tone2{fill:${mix(ink,accent,2/3)}}
-.tone3{fill:${accent}}.tone4{fill:${mix(accent,cream,1/3)}}.tone5{fill:${mix(accent,cream,2/3)}}.tone6{fill:${cream}}
-@media(prefers-color-scheme:dark){svg{color:${cream}}.paper,.tone6{fill:${ink}}
-.tone0{fill:${mix(ink,accent,.34)}}.tone1{fill:${mix(ink,accent,.55)}}.tone2{fill:${mix(ink,accent,.77)}}}
+svg{color:${foreground};fill:currentColor;font-family:system-ui,sans-serif}
+.paper{fill:${paper}}.green{fill:${accent}}.serif{font-family:Georgia,serif;font-weight:bold}
+${id === 'portrait' ? tones.map((color,i) => `.tone${i}{fill:${color}}`).join('') : ''}
 @keyframes build{0%,100%{opacity:0;transform:translateY(5px)}6%,92%{opacity:1;transform:none}98%{opacity:0;transform:translateY(-5px)}}
 @media(prefers-reduced-motion:no-preference){.part{animation:build 12s ease-in-out infinite}}
 </style>
@@ -275,6 +278,7 @@ svg{color:${ink};fill:currentColor;font-family:system-ui,sans-serif}
 ${heading}${body}
 </svg>
 `
+  }
 }
 
 const {user, languages, current, best, days} = await publicData()
@@ -297,6 +301,9 @@ const cards = {
   contact: card('contact','How to reach me',179,reveal(text('Open an issue on GitHub',pad,132,26) +
     squares([31,3,5,9,16],790,105,6,1),.5))
 }
-mkdirSync('assets',{recursive:true})
-for (const [id,svg] of Object.entries(cards)) writeFileSync(`assets/${id}.svg`, svg)
-console.log('Built', Object.keys(cards).length, 'cards', {stats,languages,streak})
+for (const dark of [false, true]) {
+  const directory = dark ? 'assets/dark' : 'assets'
+  mkdirSync(directory, {recursive:true})
+  for (const [id,render] of Object.entries(cards)) writeFileSync(`${directory}/${id}.svg`, render(dark))
+}
+console.log('Built', Object.keys(cards).length, 'cards in light and dark', {stats,languages,streak})

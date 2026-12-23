@@ -1,6 +1,8 @@
 name: Build profile cards
 on:
+  workflow_dispatch:
   push:
+    branches: [main]
   schedule:
     - cron: '17 4 * * *'
 
@@ -8,8 +10,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile-cards-${{ github.ref }}
-  cancel-in-progress: true
+  group: profile-main-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,7 +26,7 @@ jobs:
       - name: Commit updated cards
         if: github.ref_type == 'branch'
         run: |
-          git add -- assets/*.svg
+          git add -- assets/*.svg assets/dark/*.svg
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

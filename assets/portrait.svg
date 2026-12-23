@@ -3,10 +3,7 @@
 <style>
 svg{color:#14120F;fill:currentColor;font-family:system-ui,sans-serif}
 .paper{fill:#F7F4EC}.green{fill:#4A7A3A}.serif{font-family:Georgia,serif;font-weight:bold}
-.tone0{fill:#14120F}.tone1{fill:#26351d}.tone2{fill:#38572c}
-.tone3{fill:#4A7A3A}.tone4{fill:#84a375}.tone5{fill:#bdcbb1}.tone6{fill:#F7F4EC}
-@media(prefers-color-scheme:dark){svg{color:#F7F4EC}.paper,.tone6{fill:#14120F}
-.tone0{fill:#26351e}.tone1{fill:#324b27}.tone2{fill:#3e6230}}
+.tone0{fill:#14120f}.tone1{fill:#26351d}.tone2{fill:#38572c}.tone3{fill:#4A7A3A}.tone4{fill:#84a375}.tone5{fill:#bdcbb1}.tone6{fill:#F7F4EC}
 @keyframes build{0%,100%{opacity:0;transform:translateY(5px)}6%,92%{opacity:1;transform:none}98%{opacity:0;transform:translateY(-5px)}}
 @media(prefers-reduced-motion:no-preference){.part{animation:build 12s ease-in-out infinite}}
 </style>

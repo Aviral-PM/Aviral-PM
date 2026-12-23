@@ -1,15 +1,58 @@
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/start.svg"><source media="(prefers-color-scheme: light)" srcset="assets/start.svg"><img src="assets/start.svg" width="100%" align="top" alt="Start Here. I’m an AI product manager. Brahman OS, an operating system for product work. Six projects, including ApproveOps and MeshMCP. Open a GitHub issue using the contact card below. See “What I shipped” below for my latest updates."></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero.svg"><img src="assets/hero.svg" width="100%" align="top" alt="Aviral Sharma. AI product manager building Brahman OS, an operating system for product work."></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack.svg"><img src="assets/stack.svg" width="100%" align="top" alt="Stack • GitHub, Node, Python, Vercel, Codex, Claude Code, ChatGPT, Claude, Gemini, Perplexity, Jev, Lovable, n8n, Notion, Figma, Google AI Studio. In 2026 I am learning agent evaluation, retrieval, and multi-agent orchestration."></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stats.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stats.svg"><img src="assets/stats.svg" width="100%" align="top" alt="Public GitHub repositories, followers and following"></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/streak.svg"><source media="(prefers-color-scheme: light)" srcset="assets/streak.svg"><img src="assets/streak.svg" width="100%" align="top" alt="Current contribution streak and best streak in the past 365 days"></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects.svg"><img src="assets/projects.svg" width="100%" align="top" alt="Projects • Brahman OS. A PM operating system with Markdown skills and a runner for the full pipeline. Retrieval-augmented knowledge base, Ontology layer, Spec-first coding, ApproveOps, MeshMCP"></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/building.svg"><source media="(prefers-color-scheme: light)" srcset="assets/building.svg"><img src="assets/building.svg" width="100%" align="top" alt="building Brahman OS, a PM operating system where each agent is a markdown skill in a repo and a small runner executes the pipeline end to end."></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/feed.svg"><source media="(prefers-color-scheme: light)" srcset="assets/feed.svg"><img src="assets/feed.svg" width="100%" align="top" alt="What I shipped. My three most recent updates, newest first."></picture><br>
-<a href="https://github.com/Aviral-PM/Aviral-PM/issues/new"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/contact.svg"><source media="(prefers-color-scheme: light)" srcset="assets/contact.svg"><img src="assets/contact.svg" width="100%" align="top" alt="Open an issue on GitHub to reach Aviral Sharma"></picture></a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer.svg"><img src="assets/footer.svg" width="100%" align="top" alt="Profile rebuild date"></picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/start.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/start.svg">
+  <img src="assets/start.svg" width="860" alt="Start Here. I’m an AI product manager. Brahman OS, an operating system for product work. Six projects, including ApproveOps and MeshMCP. Open a GitHub issue using the contact card below. See “What I shipped” below for my latest updates.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/hero.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero.svg">
+  <img src="assets/hero.svg" width="860" alt="Aviral Sharma. AI product manager building Brahman OS, an operating system for product work.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stack.svg">
+  <img src="assets/stack.svg" width="860" alt="Stack • GitHub, Node, Python, Vercel, Codex, Claude Code, ChatGPT, Claude, Gemini, Perplexity, Jev, Lovable, n8n, Notion, Figma, Google AI Studio. In 2026 I am learning agent evaluation, retrieval, and multi-agent orchestration.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stats.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/stats.svg">
+  <img src="assets/stats.svg" width="860" alt="Public GitHub repositories, followers and following">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/streak.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/streak.svg">
+  <img src="assets/streak.svg" width="860" alt="Current contribution streak and best streak in the past 365 days">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/projects.svg">
+  <img src="assets/projects.svg" width="860" alt="Projects • Brahman OS. A PM operating system with Markdown skills and a runner for the full pipeline. Retrieval-augmented knowledge base, Ontology layer, Spec-first coding, ApproveOps, MeshMCP">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/building.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/building.svg">
+  <img src="assets/building.svg" width="860" alt="building Brahman OS, a PM operating system where each agent is a markdown skill in a repo and a small runner executes the pipeline end to end.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/feed.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/feed.svg">
+  <img src="assets/feed.svg" width="860" alt="What I shipped. My three most recent updates, newest first.">
+</picture>
+
+<a href="https://github.com/Aviral-PM/Aviral-PM/issues/new">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/contact.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/contact.svg">
+  <img src="assets/contact.svg" width="860" alt="Open an issue on GitHub to reach Aviral Sharma">
+</picture>
+</a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake-dark.svg">

@@ -168,11 +168,11 @@ function portrait() {
           const neighbor = pixels[j*40+i]
           if (neighbor < 245) { sum += neighbor; count++ }
         }
-      const adjusted = value + 1.65 * (value - sum / Math.max(count,1))
-      if (adjusted >= 90 || value > 244) continue
+      const adjusted = value + .85 * (value - sum / Math.max(count,1))
+      const level = value > 244 ? 6 : [22,45,74,106,145].filter(t => adjusted > t).length
+      // Stagger the cells within each row, moving down the crop in two seconds.
       const delay = ((x * 37 + y * 13) % 40) * 3
-      const off = (x * 17 + y * 23 + x*y*7) % 40
-      row += `<rect class="tile" x="${x * pixel}" y="${y * pixel}" width="${pixel-1}" height="${pixel-1}" style="--off:off${off};animation-delay:${delay}ms,0s"/>`
+      row += `<rect x="${x * pixel}" y="${y * pixel}" width="${pixel - .4}" height="${pixel - .4}" class="tile tone${level}" style="animation-delay:${delay}ms"/>`
     }
     rows.push(`<g style="--row:row${y}">${row}</g>`)
   }
@@ -180,17 +180,16 @@ function portrait() {
 }
 
 function portraitMotion() {
-  // Binary steps keep every visible tile solid. The two masks reset while
-  // the other is closed, so the ten-second loop has no flash.
-  const frames = Array.from({length:40}, (_,i) => {
-    const start = (i*.47 + .1).toFixed(2)
-    const end = (66 + i*.75).toFixed(2)
-    return `@keyframes row${i}{0%,98%,100%{opacity:0}${start}%,97%{opacity:1}}
-@keyframes off${i}{0%{visibility:visible}${end}%,100%{visibility:hidden}}`
+  // A shared fade hides the tile resets, including the last 117ms of stagger.
+  const rows = Array.from({length:40}, (_,y) => {
+    const start = y * .4
+    return `@keyframes row${y}{${start.toFixed(1)}%{opacity:0}${(start+3.5).toFixed(1)}%,97%{opacity:1}98%,100%{opacity:0}}`
   })
-  return `${frames.join('\n')}
+  return `${rows.join('\n')}
+@keyframes fade{0%,66%{opacity:1}96%,100%{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
-  .tile{animation:var(--row) 10s step-end infinite backwards,var(--off) 10s step-end infinite}
+  .portrait{animation:fade 10s ease-in-out infinite}
+  .tile{opacity:0;animation:var(--row) 10s ease-in-out infinite backwards}
 }`
 }
 
@@ -238,49 +237,9 @@ function escape(value) {
 function reveal(content, phase = 0) {
   return `<g class="part" style="animation-delay:${(phase * .45).toFixed(2)}s">${content}</g>`
 }
-// Glyph advances in thousandths of an em, measured with CoreText for our
-// existing faces. Printable ASCII, then ’ “ ”. Lock advances in the SVG so
-// a different system font on a visitor's machine cannot widen a column.
-const advances = {
-  sans: [229,276,427,605,605,852,677,262,339,339,422,605,242,437,242,280,606,441,572,597,611,589,615,546,606,615,242,242,605,605,605,489,883,642,618,688,690,561,537,714,708,233,504,616,533,840,708,739,593,739,613,602,594,704,639,933,644,621,626,339,280,339,605,542,488,514,571,517,571,528,319,566,551,214,213,501,215,823,542,547,566,566,331,481,319,542,499,732,483,501,490,339,224,339,605,242,397,397],
-  book: [241,331,412,643,610,817,710,215,375,375,472,643,270,374,270,469,614,430,559,552,565,528,566,502,596,566,312,312,643,643,643,479,929,671,654,642,749,653,599,725,815,390,518,694,604,927,767,744,610,744,702,561,619,756,667,976,710,615,602,375,469,375,643,643,500,504,560,454,574,483,325,509,582,293,292,536,286,881,591,539,571,560,410,432,345,575,497,737,505,492,444,430,375,430,643,227,410,410],
-  serif: [254,376,510,703,641,879,799,269,447,447,482,703,328,379,328,472,701,490,626,625,649,599,648,554,676,648,367,367,703,703,703,548,967,758,757,715,834,721,671,807,913,446,595,817,686,1023,839,820,701,820,797,649,684,833,762,1126,809,732,689,447,472,447,703,703,500,596,646,531,663,572,393,577,680,354,346,632,344,1016,690,636,658,648,520,513,397,677,567,863,588,562,525,500,388,500,703,269,519,519]
+function text(value, x, y, size, cls = '') {
+  return `<text x="${x}" y="${y}" font-size="${size}" class="${cls}">${escape(value)}</text>`
 }
-
-function measure(value, size, face = 'sans') {
-  let sum = 0
-  for (const c of String(value)) {
-    const n = c.codePointAt(0)
-    const index = n >= 32 && n <= 126 ? n - 32 : {8217:95,8220:96,8221:97}[n]
-    sum += advances[face][index] ?? 1100
-  }
-  return Math.ceil(sum * size / 1000)
-}
-
-function text(value, x, y, size, face = 'sans', box = width-pad-x) {
-  const length = measure(value,size,face)
-  if (!length || x < pad || x + box > width-pad || length > box)
-    throw Error(`Text exceeds its column (${length}px in ${box}px): ${value}`)
-  return `<text x="${x}" y="${y}" font-size="${size}" textLength="${length}" lengthAdjust="spacingAndGlyphs" class="${face}">${escape(value)}</text>`
-}
-
-// Validate every pair of rendered text boxes before writing either theme.
-function checkLayout(id, height, svg) {
-  const boxes = []
-  for (const match of svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)" font-size="([\d.]+)" textLength="([\d.]+)"/g)) {
-    const [x,y,size,length] = match.slice(1).map(Number)
-    const right = x + length, top = y - size*.82, bottom = y + size*.25
-    const inset = id === 'footer' ? 12 : pad
-    if (x < pad || right > width-pad || top < inset || bottom > height-inset)
-      throw Error(`${id}: text outside padding at ${x},${y}`)
-    if (boxes.some(b => x < b.right+8 && right+8 > b.x && top < b.bottom && bottom > b.top))
-      throw Error(`${id}: text collision at ${x},${y}`)
-    boxes.push({x,right,top,bottom})
-  }
-  if (boxes.length !== (svg.match(/<text\b/g) ?? []).length)
-    throw Error(`${id}: unmeasured text`)
-}
-
 function squares(rows, x, y, step, gap) {
   let path = ''
   const d = step - gap
@@ -288,7 +247,7 @@ function squares(rows, x, y, step, gap) {
     for (let i = 0; i < 5; i++)
       if (bits & (16 >> i)) path += `M${x+i*step} ${y+j*step}h${d}v${d}h-${d}Z`
   })
-  return `<path d="${path}"/>`
+  return `<path class="green" d="${path}"/>`
 }
 function nameplate() {
   const letters = {
@@ -304,14 +263,14 @@ function nameplate() {
 }
 function hero() {
   const photo = `<g class="portrait" transform="translate(${width - pad - portraitSize} ${pad})">${portrait()}</g>`
-  const line = text(bio,pad,heroHeight-46,21.5,'book')
+  const line = `<text x="${pad}" y="${heroHeight - 46}" font-family="Georgia,serif" font-size="23" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${bio}</text>`
   return nameplate() + photo + line
 }
 function items(values, columns) {
   return values.map((v,i) => {
     const x = pad + columns[i % columns.length], y = 129 + Math.floor(i/columns.length)*44
-    return reveal(`<rect x="${x}" y="${y-13}" width="9" height="9"/>` +
-      text(v, x+22, y, 22, 'sans', inner / columns.length - 28), (i+1)/values.length)
+    return reveal(`<rect class="green" x="${x}" y="${y-13}" width="9" height="9"/>` +
+      text(v, x+22, y, 22), (i+1)/values.length)
   }).join('')
 }
 function rule(y) {
@@ -343,10 +302,10 @@ function feed() {
     const lines = ['']
     for (const word of title.trim().split(/\s+/)) {
       const next = (lines.at(-1) + ' ' + word).trim()
-      if (measure(next,21) > inner-170) lines.push(word)
+      if (next.length > 54) lines.push(word)
       else lines[lines.length-1] = next
     }
-    const stamp = text(format.format(new Date(date)),pad,y,20,'serif',150)
+    const stamp = text(format.format(new Date(date)),pad,y,20,'serif')
     const content = lines.map((line,j) => text(line,pad+170,y+30*j,21)).join('')
     y += 30*(lines.length-1) + 58
     return reveal(stamp + content + (i < 2 ? rule(y-35) : ''), (i+1)/3)
@@ -357,44 +316,42 @@ function feed() {
 function startHere() {
   return guide.map(([topic,detail],i) => {
     const y = 118 + 38*i
-    return reveal(text(i+1,pad,y,19,'serif',24) + text(topic,pad+34,y,19,'serif',254) +
+    return reveal(text(i+1,pad,y,19,'serif') + text(topic,pad+34,y,19,'serif') +
       text(detail,pad+300,y,19) + (i < guide.length-1 ? rule(y+13) : ''), (i+1)/guide.length)
   }).join('')
 }
 
 function stackCard() {
   const grid = items(stack,Array.from({length:4}, (_,i) => i * inner / 4))
-  const note = text(learning,pad,329,21.5,'book')
+  const note = `<text x="${pad}" y="329" font-family="Georgia,serif" font-size="22" textLength="${inner}" lengthAdjust="spacingAndGlyphs">${escape(learning)}</text>`
   return grid + reveal(rule(290) + note, 1)
 }
 
 function metrics(values) {
   return values.map(([label,n],i) => {
     const x = pad + i * inner / values.length
-    const limit = inner / values.length - 16
-    return reveal(text(n, x, 151, 54, 'serif', limit) + text(label, x, 185, 21, 'sans', limit), .25 + .2*i)
+    return reveal(text(n, x, 151, 54, 'serif') + text(label, x, 185, 21), .25 + .2*i)
   }).join('')
 }
 function calendarGrid(days) {
   // 52 full columns of seven consecutive days, ending today.
   return Array.from({length:52}, (_,i) => {
     const cells = days.slice(-364).slice(i*7,i*7+7).map(({level},j) =>
-      `<rect opacity="${[.20,.42,.62,.82,1][level]}" x="${pad+i*15}" y="${216+j*15}" width="12" height="12"/>`
+      `<rect class="green" opacity="${[.20,.42,.62,.82,1][level]}" x="${pad+i*15}" y="${216+j*15}" width="12" height="12"/>`
     ).join('')
     return `<g class="column" style="animation-delay:${i*30}ms">${cells}</g>`
   }).join('')
 }
-const digits = [
-  [7,5,5,5,7], [2,6,2,2,7], [7,1,7,4,7], [7,1,7,1,7], [5,5,7,1,1],
-  [7,4,7,1,7], [7,4,7,5,7], [7,1,2,2,2], [7,5,7,5,7], [7,5,7,1,7]
-]
-
-function sectionNumber(number) {
-  const label = String(number).padStart(2,'0')
-  return `<g class="marker" aria-label="${label}">${[...label].map((d,i) =>
-    squares(digits[d].map(row => row << 2),pad + 16*i,pad+8,4,.6)).join('')}</g>`
+function mix(a,b,t) {
+  const rgb = hex => hex.slice(1).match(/../g).map(c => parseInt(c,16))
+  return '#' + rgb(a).map((v,i) => Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,'0')).join('')
 }
-
+const icons = {
+  start:[4,2,31,2,4], feed:[10,31,17,21,31],
+  stack:[31,0,31,0,31], stats:[1,5,5,21,21],
+  streak:[1,3,14,12,16], projects:[24,31,17,17,31], building:[4,14,31,14,4], contact:[31,27,21,17,31]
+}
+// Keep the texture behind the content and inside the rounded paper.
 function grain(dark) {
   return `<defs>
 <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -403,79 +360,57 @@ function grain(dark) {
   <feComposite in2="SourceGraphic" operator="in"/>
 </filter>
 </defs>
-<rect width="100%" height="100%" filter="url(#grain)" opacity="${dark ? .02 : .035}"/>`
-}
-
-function frame(id, height) {
-  // Adjacent sides meet at the exact viewport boundary. Only the two ends
-  // of the sheet have a horizontal outer edge.
-  const sides = `M1 0V${height}M${width-1} 0V${height}`
-  const cap = id === 'start' ? 'M0 1H860' : id === 'footer' ? `M0 ${height-1}H860` : ''
-  return `<path d="${sides}${cap}" fill="none" stroke="currentColor" stroke-width="2" opacity=".42"/>`
+<rect width="100%" height="100%" rx="20" filter="url(#grain)" opacity="${dark ? .045 : .08}"/>`
 }
 
 function card(id, title, height, body) {
-  return (dark, number) => {
+  const heading = icons[id] ? reveal(squares(icons[id], pad, pad+4, 6, 1) + text(title, pad+48, pad+30, 36, 'serif')) : ''
+  return dark => {
     const inverted = id === 'building'
-    const paper = inverted ? accent : dark ? ink : cream
-    const foreground = dark || inverted ? cream : ink
-    const heading = id === 'hero' ? sectionNumber(number)
-      : id === 'start' ? reveal(`<g class="marker">${text(title,pad,72,36,'serif')}</g>`)
-      : number ? reveal(sectionNumber(number) + text(title,pad+49,72,36,'serif')) : ''
-    const divider = ['start','building','feed'].includes(id) ? '' : rule(0)
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img">
+    const paper = inverted ? (dark ? cream : accent) : (dark ? ink : cream)
+    const foreground = paper === cream ? ink : cream
+    const shadows = dark ? [.34, .55, .77] : [0, 1/3, 2/3]
+    // Let the lightest, background cells show the grain of the paper below.
+    const tones = [...shadows.map(t => mix(ink,accent,t)), accent,
+      mix(accent,cream,1/3), mix(accent,cream,2/3), 'none']
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">
 <title>${escape(title)}</title>
 <style>
 svg{color:${foreground};fill:currentColor;font-family:system-ui,sans-serif}
-.serif,.book{font-family:Georgia,serif}.serif{font-weight:bold}
-${id === 'hero' ? `.marker{fill:${dark ? accent : ink}}.portrait{fill:${dark ? cream : accent}}
-${portraitMotion()}` : `${inverted ? '' : '.marker{fill:'+accent+'}'}
-@keyframes appear{from{opacity:0}to{opacity:1}}
+.paper{fill:${paper}}.green{fill:${inverted ? foreground : accent}}.serif{font-family:Georgia,serif;font-weight:bold}
+${id === 'hero' ? tones.map((color,i) => `.tone${i}{fill:${color}}`).join('') : ''}
+${id === 'hero' ? portraitMotion() : `@keyframes appear{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
   .part,.column{animation:appear .3s ease-out backwards}
 }`}
+
 </style>
-<rect width="100%" height="100%" fill="${paper}" shape-rendering="crispEdges"/>
-${inverted ? '' : grain(dark)}
-${frame(id,height)}${divider}
-${id === 'hero' ? `<rect x="${width-pad-portraitSize}" y="${pad}" width="${portraitSize}" height="${portraitSize}" fill="${paper}"/>` : ''}${heading}${body}
+<rect class="paper" width="100%" height="100%" rx="20"/>
+${paper === accent ? '' : grain(paper === ink)}
+${heading}${body}
 </svg>
 `
-    checkLayout(id,height,svg)
-    return svg
   }
 }
 
 const {user, current, best, days} = await publicData()
 const stats = [['Public repositories', user.public_repos], ['Followers', user.followers], ['Following', user.following]]
 const streak = [['Current streak in days', current], ['Best in the last 365 days', best]]
-const date = new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date())
 const cards = {
-  start: card('start','Start Here',318,startHere()),
+  start: card('start','Start Here',316,startHere()),
   hero: card('hero',`Aviral Sharma. ${bio}`,heroHeight,hero()),
   stack: card('stack','Stack',375,stackCard()),
-  stats: card('stats','GitHub stats',239,metrics(stats)),
+  stats: card('stats','GitHub stats',231,metrics(stats)),
   streak: card('streak','Contribution streak',358,metrics(streak)+calendarGrid(days)),
   projects: card('projects','Projects',426,flagship()),
-  building: card('building','What I am building',254,work.map((line,i) => reveal(text(line,pad,130+38*i,26),.3+i*.3)).join('')),
+  building: card('building','What I am building',252,work.map((line,i) => reveal(text(line,pad,130+38*i,26),.3+i*.3)).join('')),
   feed: feed(),
-  contact: card('contact','How to reach me',179,reveal(text('Open an issue on GitHub',pad,132,26,'sans',720) +
-    squares([31,3,5,9,16],790,105,6,1),.5)),
-  footer: card('footer','rebuilt ' + date,60,`<rect class="marker" x="${pad}" y="26" width="8" height="8"/>` +
-    text('rebuilt ' + date,pad+22,36,18,'book'))
+  contact: card('contact','How to reach me',179,reveal(text('Open an issue on GitHub',pad,132,26) +
+    squares([31,3,5,9,16],790,105,6,1),.5))
 }
-
-// Read the actual sheet order, excluding the introduction and colophon.
-const order = [...readFileSync('README.md','utf8').matchAll(/<img [^>]*src="assets\/([\w-]+)\.svg"/g)].map(m => m[1])
-if (order.join() !== Object.keys(cards).join()) throw Error('README and generated card order differ')
-const outputs = []
-for (const dark of [false,true]) {
+for (const dark of [false, true]) {
   const directory = dark ? 'assets/dark' : 'assets'
-  mkdirSync(directory,{recursive:true})
-  for (const [i,id] of order.entries()) {
-    const number = i > 0 && i < order.length-1 ? i : null
-    outputs.push([`${directory}/${id}.svg`, cards[id](dark,number)])
-  }
+  mkdirSync(directory, {recursive:true})
+  for (const [id,render] of Object.entries(cards)) writeFileSync(`${directory}/${id}.svg`, render(dark))
 }
-for (const [file,svg] of outputs) writeFileSync(file,svg)
-console.log('Checked text bounds and built', outputs.length, 'SVGs for', date)
+console.log('Built', Object.keys(cards).length, 'cards in light and dark', {stats,streak})

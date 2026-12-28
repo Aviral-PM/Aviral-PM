@@ -28,23 +28,29 @@
   <img src="assets/streak.svg" width="860" alt="Current contribution streak and best streak in the past 365 days">
 </picture>
 
+<a href="https://github.com/Aviral-PM#projects">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/projects.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/projects.svg">
-  <img src="assets/projects.svg" width="860" alt="Projects • Brahman OS. A PM operating system with Markdown skills and a runner for the full pipeline. Retrieval-augmented knowledge base, Ontology layer, Spec-first coding, ApproveOps, MeshMCP">
+  <img src="assets/projects.svg" width="860" alt="Open the project list for Brahman OS, nasa-rag, Ontology layer, Spec-first coding, ApproveOps and MeshMCP">
 </picture>
+</a>
 
+<a href="https://github.com/Aviral-PM/Aviral-PM/blob/main/case-studies/brahman-os.md">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/building.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/building.svg">
-  <img src="assets/building.svg" width="860" alt="building Brahman OS, a PM operating system where each agent is a markdown skill in a repo and a small runner executes the pipeline end to end.">
+  <img src="assets/building.svg" width="860" alt="Read about Brahman OS, where each agent is a Markdown skill and a small runner executes the pipeline.">
 </picture>
+</a>
 
+<a href="https://github.com/Aviral-PM#what-i-shipped">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/feed.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/feed.svg">
-  <img src="assets/feed.svg" width="860" alt="What I shipped. My three most recent updates, newest first.">
+  <img src="assets/feed.svg" width="860" alt="Open the links for my three most recent updates.">
 </picture>
+</a>
 
 <a href="https://github.com/Aviral-PM/Aviral-PM/issues/new">
 <picture>
@@ -64,17 +70,17 @@ I’m Aviral Sharma, an AI product manager building tools to turn research into 
 
 ## Projects
 
-- **Brahman OS** drafts and checks product requirements. It flagged 11/12 flawed drafts in an internal study.
-- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** found 24/24 NASA pages in held-out tests, gave 23 supported answers and declined all 10 unanswerable queries.
-- **Ontology layer** linked NASA pages to answer 11/16 questions in full. Question splitting alone answered 12/16.
-- **Spec-first coding** raised Gemma’s pass rate by 19.71 percentage points and cut Qwen’s by 1.12 across 13 seeds.
-- **ApproveOps** checks signed approvals before publishing. It passed all 63 tests, blocking 52 attempts and allowing 11.
-- **MeshMCP** runs orders across MCP servers. After a failed rollback, it cleared a stuck invoice in 97.51 ms.
+- **[Brahman OS](case-studies/brahman-os.md)** flagged 11 of 12 flawed drafts in an internal study. One received no verdict.
+- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** found 24/24 reference pages, supported 23 answers and declined all 10 unanswerable questions.
+- **[Ontology layer](case-studies/ontology-layer.md)** answered 11/16 two-page NASA questions in full. Splitting alone answered 12/16.
+- **[Spec-first coding](case-studies/spec-first-coding.md)** raised Gemma’s pass rate by 19.71 percentage points and cut Qwen’s by 1.12 across 13 seeds.
+- **[ApproveOps](case-studies/approveops.md)** checks signed approvals before publishing. It passed all 63 tests, blocking 52 attempts and allowing 11.
+- **[MeshMCP](case-studies/meshmcp.md)** coordinated orders across MCP servers. Recovery cleared a stuck invoice in 97.51 ms.
 
 ## What I shipped
 
-- **24 Dec 2026** · Published nasa-rag with 23/23 valid test citations.
-- **23 Dec 2026** · MeshMCP cleared a stuck invoice in 97.51 ms.
-- **23 Dec 2026** · ApproveOps published once in 12 concurrent attempts.
+- **24 Dec 2026** · Published [nasa-rag](https://github.com/Aviral-PM/nasa-rag) with 23/23 valid test citations.
+- **23 Dec 2026** · [MeshMCP](case-studies/meshmcp.md) cleared a stuck invoice in 97.51 ms.
+- **23 Dec 2026** · [ApproveOps](case-studies/approveops.md) published once in 12 concurrent attempts.
 
 [Reach me through GitHub Issues](https://github.com/Aviral-PM/Aviral-PM/issues).

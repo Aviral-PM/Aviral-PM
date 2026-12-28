@@ -1,3 +1,5 @@
+[Projects](https://github.com/Aviral-PM#projects) · [What I shipped](https://github.com/Aviral-PM#what-i-shipped) · [Contact](https://github.com/Aviral-PM/Aviral-PM/issues)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/start.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/start.svg">

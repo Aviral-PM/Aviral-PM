@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="198" viewBox="0 0 560 198" role="img" aria-labelledby="title desc">
+  <title id="title">What remained after rollback</title>
+  <desc id="desc">A separate recovery cleared the outstanding invoice. A fresh read confirmed it.</desc>
+  <style>svg{color:#14120F;background:#F7F4EC}text{fill:currentColor;font-variant-numeric:tabular-nums}@media(prefers-color-scheme:dark){svg{color:#F7F4EC;background:#14120F}}</style>
+  <g font-family="Arial, sans-serif">
+    <text x="24" y="39" text-anchor="start" font-size="26" font-weight="400" font-family="Georgia,serif">What remained after rollback</text>
+    <path d="M24 57L536 57" stroke="currentColor" opacity="0.23"/>
+    <text x="95" y="122" text-anchor="middle" font-size="34" font-weight="400" font-family="Georgia,serif">1</text>
+    <text x="95" y="160" text-anchor="middle" font-size="21" font-weight="400">open invoice</text>
+    <text x="280" y="122" text-anchor="middle" font-size="34" font-weight="400" font-family="Georgia,serif">97.51 ms</text>
+    <text x="280" y="160" text-anchor="middle" font-size="21" font-weight="400">recovery</text>
+    <text x="465" y="122" text-anchor="middle" font-size="34" font-weight="400" font-family="Georgia,serif">0</text>
+    <text x="465" y="160" text-anchor="middle" font-size="21" font-weight="400">effects left</text>
+    <path d="M169 111h34m-10 -10 10 10-10 10" fill="none" stroke="#4A7A3A" stroke-width="3"/>
+    <path d="M354 111h34m-10 -10 10 10-10 10" fill="none" stroke="#4A7A3A" stroke-width="3"/>
+  </g>
+</svg>

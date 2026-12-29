@@ -1,26 +1,19 @@
 # Spec-first coding
 
-I compared code generated from a short brief with code generated from a fuller specification. The extra detail helped Gemma and slightly lowered Qwen’s test pass rate.
+I wanted to know when it was worth writing a detailed specification before asking a model for code. **If I had stopped after three seeds, I would have given the opposite advice for both models.**
 
-## The decision
+![Spec minus brief in percentage points. Gemma moved from −7.64 on three seeds to +19.71 on all 13. Qwen moved from +20.83 to −1.12.](figures/spec-first-coding.svg)
 
-Writing a specification costs time. I wanted to know whether that time translated into more code that passed its tests, and whether I could use the same rule for both models.
+## How I tested it
 
-I built a comparison that runs the two ways of describing the work across multiple random seeds. A seed sets the starting point for generation. Repeating the comparison reduces the weight of a single unusually good or bad output.
+I compared a short brief with a fuller specification for two tasks, reserving stock and handling outages. I ran both versions with the same random seeds. Each seed contributed 24 checks per task. I counted passing checks, so a partial solution could earn partial credit.
 
-## Results across 13 seeds
+## Why I extended the test
 
-I measured the change in test pass rate when moving from the short brief to the specification. I kept the models separate because a combined score would hide the change in direction.
+The first three seeds put Qwen ahead with a spec and Gemma behind. I added ten seeds to see whether that pattern held. Across all 13, the spec gained 123 passes for Gemma and lost seven for Qwen, out of 624 checks per condition.
 
-| Model | Change in pass rate |
-| --- | ---: |
-| Gemma | +19.71 percentage points |
-| Qwen | −1.12 percentage points |
+I then dropped one seed at a time. Gemma’s advantage survived every omission. Qwen’s result could go either way. I would try the fuller spec first with Gemma and keep the short brief as a baseline with Qwen.
 
-The larger gain tells me where to try a specification first. It does not tell me which model passed more tests overall. That comparison needs the starting pass rates.
+This independent experiment reused the same tests across seeds. It tells me little about other coding tasks. I didn’t measure the time needed to write the spec or maintain the code.
 
-## What I would do next
-
-I would use the fuller specification with Gemma for similar work and keep the short brief as the comparison for Qwen. I would want to see the spread across seeds before treating Qwen’s small decline as a reliable effect. The experiment also leaves the cost of writing and maintaining the specification unmeasured.
-
-[Original experiment summary](https://github.com/Aviral-PM/Aviral-PM/blob/6c218c09b63f07fd5ad0d8c461fd46905d083c49/README.md#projects) · [All projects](https://github.com/Aviral-PM#projects)
+[Check all 13 paired seeds](evidence/spec-first-coding.md) · [All projects](https://github.com/Aviral-PM#projects)

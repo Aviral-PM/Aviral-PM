@@ -1,25 +1,17 @@
 # ApproveOps
 
-I built a check that requires signed approval before a document can be published. In a concurrency test, **12 simultaneous attempts produced one publication**.
+I built a check for signed approval before a document goes out. A valid approval still leaves a problem. If several requests arrive together, how many copies get published?
 
-## Two ways publishing can go wrong
+![One shared approval. Of 12 simultaneous requests, 11 were blocked and one produced a new document.](figures/approveops.svg)
 
-A document can go out without approval. An approved document can also go out twice if competing requests reach the publishing step together. Checking the signature answers the first question. Counting actual publications tests the second.
+## What I counted
 
-I put the approval check before publication so it could stop an unauthorized action while there was still time. I tested both permitted and blocked requests because a system that refuses everything would also prevent legitimate work.
+I gave 12 processes the same approval and let them submit concurrently. I checked the number of new documents as well as the responses. **One request succeeded, 11 were blocked and one document appeared.** A system that blocked every request would also prevent duplicates, while leaving the approved work unpublished.
 
-## What I measured
+## Why an allowed action matters
 
-| Expected outcome | Tests passed |
-| --- | ---: |
-| Block publication | 52 |
-| Allow publication | 11 |
-| Total | 63 |
+Across all 63 measured attempts, the system allowed 11 and blocked 52 as expected. Some allowed actions only recorded decisions. Counting every allowed action as a publication would have overstated the result by four documents.
 
-All 63 checks passed. In the concurrency test, the count that mattered was how many times the document went out. Zero would have meant the approved work never shipped. More than one would have meant a duplicate.
+This independent experiment covers one race. I would test a delayed retry after a lost confirmation before making a broader reliability claim. I have no production data on duplicate publications.
 
-## Limits
-
-The 52 blocks describe the mix of test cases. They say nothing about how often real publishing requests should be refused. The concurrency result covers the tested race. I would also test what happens when publication succeeds but the caller loses the confirmation and retries later.
-
-[Original test counts](https://github.com/Aviral-PM/Aviral-PM/blob/6c218c09b63f07fd5ad0d8c461fd46905d083c49/README.md#projects) · [Concurrency result](https://github.com/Aviral-PM/Aviral-PM/blob/6c218c09b63f07fd5ad0d8c461fd46905d083c49/README.md#what-i-shipped) · [All projects](https://github.com/Aviral-PM#projects)
+[Check the request and publication counts](evidence/approveops.md) · [All projects](https://github.com/Aviral-PM#projects)

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="218" viewBox="0 0 560 218" role="img" aria-labelledby="title desc">
+  <title id="title">One approval across 12 requests</title>
+  <desc id="desc">One allowed request produced one document. Eleven were blocked.</desc>
+  <style>svg{color:#14120F;background:#F7F4EC}text{fill:currentColor;font-variant-numeric:tabular-nums}@media(prefers-color-scheme:dark){svg{color:#F7F4EC;background:#14120F}}</style>
+  <g font-family="Arial, sans-serif">
+    <text x="24" y="39" text-anchor="start" font-size="26" font-weight="400" font-family="Georgia,serif">One approval across 12 requests</text>
+    <path d="M24 57L536 57" stroke="currentColor" opacity="0.23"/>
+    <rect x="25" y="84" width="34" height="34" fill="#4A7A3A" opacity="1"/><rect x="68.3" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="111.6" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="154.89999999999998" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="198.2" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="241.5" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="284.79999999999995" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="328.09999999999997" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="371.4" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="414.7" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="458" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/><rect x="501.29999999999995" y="84" width="34" height="34" fill="currentColor" opacity="0.14"/>
+    <text x="25" y="157" text-anchor="start" font-size="23" font-weight="600">1 allowed</text>
+    <text x="535" y="157" text-anchor="end" font-size="23" font-weight="600">11 blocked</text>
+    <text x="25" y="192" text-anchor="start" font-size="21" font-weight="400">1 new document</text>
+    <text x="535" y="192" text-anchor="end" font-size="21" font-weight="400">0 new documents</text>
+  </g>
+</svg>

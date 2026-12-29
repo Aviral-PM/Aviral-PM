@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="306" viewBox="0 0 560 306" role="img" aria-labelledby="title desc">
+  <title id="title">Effect of a fuller spec on test pass rate</title>
+  <desc id="desc">Change in percentage points relative to a short brief. Zero means no change.</desc>
+  <style>svg{color:#14120F;background:#F7F4EC}text{fill:currentColor;font-variant-numeric:tabular-nums}@media(prefers-color-scheme:dark){svg{color:#F7F4EC;background:#14120F}}</style>
+  <g font-family="Arial, sans-serif">
+    <text x="24" y="39" text-anchor="start" font-size="26" font-weight="400" font-family="Georgia,serif">Effect of a fuller spec on test pass rate</text>
+    <path d="M24 57L536 57" stroke="currentColor" opacity="0.23"/>
+    <text x="24" y="89" text-anchor="start" font-size="20" font-weight="400">Percentage points</text>
+    <text x="334" y="89" text-anchor="middle" font-size="20" font-weight="400">0</text>
+    <path d="M334 100L334 284" stroke="currentColor" opacity="0.5"/>
+    <text x="24" y="129" text-anchor="start" font-size="21" font-weight="400">Gemma · 3 seeds</text>
+    <rect x="291.98" y="113" width="42.02" height="17" fill="currentColor" opacity="1"/>
+    <text x="537" y="129" text-anchor="end" font-size="21" font-weight="600">−7.64</text>
+    <text x="24" y="173" text-anchor="start" font-size="21" font-weight="400">Gemma · all 13</text>
+    <rect x="334" y="157" width="108.41" height="17" fill="#4A7A3A" opacity="1"/>
+    <text x="537" y="173" text-anchor="end" font-size="21" font-weight="600">+19.71</text>
+    <text x="24" y="226" text-anchor="start" font-size="21" font-weight="400">Qwen · 3 seeds</text>
+    <rect x="334" y="210" width="114.56" height="17" fill="#4A7A3A" opacity="1"/>
+    <text x="537" y="226" text-anchor="end" font-size="21" font-weight="600">+20.83</text>
+    <text x="24" y="270" text-anchor="start" font-size="21" font-weight="400">Qwen · all 13</text>
+    <rect x="327.84" y="254" width="6.16" height="17" fill="currentColor" opacity="1"/>
+    <text x="537" y="270" text-anchor="end" font-size="21" font-weight="600">−1.12</text>
+    <path d="M24 197L536 197" stroke="currentColor" opacity="0.23"/>
+  </g>
+</svg>

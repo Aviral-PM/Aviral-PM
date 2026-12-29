@@ -1,26 +1,19 @@
 # Ontology layer
 
-I tested whether linking related NASA report pages would help answer questions that need two pieces of evidence. **Splitting the question answered one more question in full.**
+Would following links between NASA report pages help answer a question that needs two sources? I built a layer that connects related pages and tested it against a simpler option, splitting the question and searching for each part.
 
-## Why I tried it
+![Of 16 questions, splitting retrieved both pages for 13 and completed 12. Linking retrieved both for 14 and completed 11.](figures/ontology-layer.svg)
 
-Finding a relevant page gets harder to interpret when the question has two parts. A passage might describe a mission requirement while a second page gives the result. A reader asking whether the mission met the requirement needs both.
+## What the totals hid
 
-I built a layer that connects related pages so the search can follow a relationship from one piece of evidence to another. I compared it with a simpler approach that splits the question and searches for each part separately. That comparison let me ask whether maintaining the links earned its cost.
+I used the same score cutoffs for both approaches. Finding both pages in the first five results was useful, but I counted an answer as complete only when it included both supporting excerpts.
 
-## What counted as an answer
+The links found both pages for one extra question. That answer was still incomplete. When I paired the results question by question, **every answer the links completed was also complete with splitting**. Splitting finished one more.
 
-I compared complete answers on the same set of 16 two-page questions. A useful passage for only one part still left the question incomplete.
+## What I kept
 
-| Approach | Complete | Incomplete |
-| --- | ---: | ---: |
-| Split the question | 12 | 4 |
-| Follow links between pages | 11 | 5 |
+I left the original search engine as the default. For two-page questions I would start with splitting. Neither approach reached the 95% citation requirement. Each returned 25 valid citations out of 28, and both declined all 10 unsupported questions.
 
-On this evidence I would start with splitting. The totals leave an important question open. Did links recover any questions that splitting missed? I would need the question-by-question comparison before recommending a combined approach.
+This independent experiment covers 16 answerable questions. One question changes the completion rate by 6.25 percentage points. I have no evidence that readers would finish their research faster.
 
-## Limits
-
-One answer changes the result by 6.25 percentage points on a set this small. The [public NASA search evaluation](https://github.com/Aviral-PM/nasa-rag) measures retrieval for a different task. Its single-page results cannot establish how well this two-page experiment worked.
-
-[Original comparison](https://github.com/Aviral-PM/Aviral-PM/blob/6c218c09b63f07fd5ad0d8c461fd46905d083c49/README.md#projects) · [All projects](https://github.com/Aviral-PM#projects)
+[Check the paired results](evidence/ontology-layer.md) · [All projects](https://github.com/Aviral-PM#projects)

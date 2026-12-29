@@ -1,5 +1,18 @@
 [Projects](https://github.com/Aviral-PM#projects) · [What I shipped](https://github.com/Aviral-PM#what-i-shipped) · [Contact](https://github.com/Aviral-PM/Aviral-PM/issues)
 
+I’m Aviral Sharma, an AI product manager. I build tools that turn research into requirements and test whether AI systems can support their answers.
+
+## Projects
+
+I ran these six independent experiments to test product decisions. I haven’t measured customer impact.
+
+- **[Brahman OS](case-studies/brahman-os.md)** · Across 324 requirements checks, evaluator errors fell from **55 to 2**. Two critical disagreements kept me from automating approval.
+- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** · Search found **24/24** reference pages and answered 23 questions. [Why it declined one](case-studies/nasa-rag.md)
+- **[Ontology layer](case-studies/ontology-layer.md)** · Linking pages found more evidence but completed **11/16** answers. Splitting the question completed **12/16**.
+- **[Spec-first coding](case-studies/spec-first-coding.md)** · Across 13 seeds, fuller specs changed test pass rates by **+19.71 percentage points** for Gemma and **−1.12** for Qwen.
+- **[ApproveOps](case-studies/approveops.md)** · **12** simultaneous attempts used one approval. Only **one** document went out.
+- **[MeshMCP](case-studies/meshmcp.md)** · A failed rollback left one simulated invoice. A separate recovery cleared it in **97.51 ms**.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/start.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/start.svg">
@@ -68,21 +81,10 @@
   <img src="https://raw.githubusercontent.com/Aviral-PM/Aviral-PM/output/github-contribution-grid-snake.svg" width="860" alt="Snake moving through my GitHub contributions">
 </picture>
 
-I’m Aviral Sharma, an AI product manager building tools to turn research into requirements and test AI systems.
-
-## Projects
-
-- **[Brahman OS](case-studies/brahman-os.md)** flagged 11 of 12 flawed drafts in an internal study. One received no verdict.
-- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** found 24/24 reference pages, supported 23 answers and declined all 10 unanswerable questions.
-- **[Ontology layer](case-studies/ontology-layer.md)** answered 11/16 two-page NASA questions in full. Splitting alone answered 12/16.
-- **[Spec-first coding](case-studies/spec-first-coding.md)** raised Gemma’s pass rate by 19.71 percentage points and cut Qwen’s by 1.12 across 13 seeds.
-- **[ApproveOps](case-studies/approveops.md)** checks signed approvals before publishing. It passed all 63 tests, blocking 52 attempts and allowing 11.
-- **[MeshMCP](case-studies/meshmcp.md)** coordinated orders across MCP servers. Recovery cleared a stuck invoice in 97.51 ms.
-
 ## What I shipped
 
 - **24 Dec 2026** · Published [nasa-rag](https://github.com/Aviral-PM/nasa-rag) with 23/23 valid test citations.
-- **23 Dec 2026** · [MeshMCP](case-studies/meshmcp.md) cleared a stuck invoice in 97.51 ms.
-- **23 Dec 2026** · [ApproveOps](case-studies/approveops.md) published once in 12 concurrent attempts.
+- **23 Dec 2026** · [MeshMCP](case-studies/meshmcp.md) cleared a simulated invoice in 97.51 ms.
+- **23 Dec 2026** · [ApproveOps](case-studies/approveops.md) published once in 12 concurrent test attempts.
 
 [Reach me through GitHub Issues](https://github.com/Aviral-PM/Aviral-PM/issues).

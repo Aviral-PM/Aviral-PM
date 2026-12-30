@@ -8,10 +8,10 @@ I ran these six independent experiments to test product decisions. I haven’t m
 
 - **[Brahman OS](case-studies/brahman-os.md)** · Across 324 requirements checks, evaluator errors fell from **55 to 2**. Two critical disagreements kept me from automating approval. [View anonymised pipeline runs](https://pm-os-dashboard-gate-brahman3.vercel.app/)
 - **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** · Search found **24/24** reference pages and answered 23 questions. [Why it declined one](case-studies/nasa-rag.md) [![nasa-rag tests and evaluations](https://github.com/Aviral-PM/nasa-rag/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/Aviral-PM/nasa-rag/actions/workflows/evals.yml)
-- **[Ontology layer](case-studies/ontology-layer.md)** · Linking pages found more evidence but completed **11/16** answers. Splitting the question completed **12/16**.
-- **[Spec-first coding](case-studies/spec-first-coding.md)** · Across 13 seeds, fuller specs changed test pass rates by **+19.71 percentage points** for Gemma and **−1.12** for Qwen.
-- **[ApproveOps](case-studies/approveops.md)** · **12** simultaneous attempts used one approval. Only **one** document went out.
-- **[MeshMCP](case-studies/meshmcp.md)** · A failed rollback left one simulated invoice. A separate recovery cleared it in **97.51 ms**.
+- **[Ontology layer](https://github.com/Aviral-PM/ontology-layer)** · Linking pages found more evidence but completed **11/16** answers. Splitting the question completed **12/16**. [Case study](case-studies/ontology-layer.md)
+- **[Spec-first coding](https://github.com/Aviral-PM/spec-first)** · Across 13 seeds, fuller specs changed test pass rates by **+19.71 percentage points** for Gemma and **−1.12** for Qwen. [Case study](case-studies/spec-first-coding.md)
+- **[ApproveOps](https://github.com/Aviral-PM/approve-ops)** · **12** simultaneous attempts used one approval. Only **one** document went out. [Case study](case-studies/approveops.md)
+- **[MeshMCP](https://github.com/Aviral-PM/mesh-mcp)** · A failed rollback left one simulated invoice. A separate recovery cleared it in **97.51 ms**. [Case study](case-studies/meshmcp.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/start.svg">

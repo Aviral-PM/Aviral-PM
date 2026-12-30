@@ -1,4 +1,4 @@
-[Projects](https://github.com/Aviral-PM#projects) · [What I shipped](https://github.com/Aviral-PM#what-i-shipped) · [Contact](https://github.com/Aviral-PM/Aviral-PM/issues)
+[Projects](https://github.com/Aviral-PM#projects) · [What I shipped](https://github.com/Aviral-PM#what-i-shipped) · [Contact](https://github.com/Aviral-PM/Aviral-PM/issues) · [![Build profile cards](https://github.com/Aviral-PM/Aviral-PM/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Aviral-PM/Aviral-PM/actions/workflows/build.yml)
 
 I’m Aviral Sharma, an AI product manager. I build tools that turn research into requirements and test whether AI systems can support their answers.
 
@@ -6,8 +6,8 @@ I’m Aviral Sharma, an AI product manager. I build tools that turn research int
 
 I ran these six independent experiments to test product decisions. I haven’t measured customer impact.
 
-- **[Brahman OS](case-studies/brahman-os.md)** · Across 324 requirements checks, evaluator errors fell from **55 to 2**. Two critical disagreements kept me from automating approval.
-- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** · Search found **24/24** reference pages and answered 23 questions. [Why it declined one](case-studies/nasa-rag.md)
+- **[Brahman OS](case-studies/brahman-os.md)** · Across 324 requirements checks, evaluator errors fell from **55 to 2**. Two critical disagreements kept me from automating approval. [View anonymised pipeline runs](https://pm-os-dashboard-gate-brahman3.vercel.app/)
+- **[nasa-rag](https://github.com/Aviral-PM/nasa-rag)** · Search found **24/24** reference pages and answered 23 questions. [Why it declined one](case-studies/nasa-rag.md) [![nasa-rag tests and evaluations](https://github.com/Aviral-PM/nasa-rag/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/Aviral-PM/nasa-rag/actions/workflows/evals.yml)
 - **[Ontology layer](case-studies/ontology-layer.md)** · Linking pages found more evidence but completed **11/16** answers. Splitting the question completed **12/16**.
 - **[Spec-first coding](case-studies/spec-first-coding.md)** · Across 13 seeds, fuller specs changed test pass rates by **+19.71 percentage points** for Gemma and **−1.12** for Qwen.
 - **[ApproveOps](case-studies/approveops.md)** · **12** simultaneous attempts used one approval. Only **one** document went out.
@@ -67,11 +67,11 @@ I ran these six independent experiments to test product decisions. I haven’t m
 </picture>
 </a>
 
-<a href="https://github.com/Aviral-PM/Aviral-PM/issues/new">
+<a href="https://github.com/Aviral-PM/Aviral-PM/issues">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dark/contact.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contact.svg">
-  <img src="assets/contact.svg" width="860" alt="Open an issue on GitHub to reach Aviral Sharma">
+  <img src="assets/contact.svg" width="860" alt="Visit GitHub Issues to reach Aviral Sharma">
 </picture>
 </a>
 

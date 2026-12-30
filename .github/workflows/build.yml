@@ -2,19 +2,36 @@ name: Build profile cards
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+  pull_request:
   schedule:
     - cron: '17 4 * * *'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: profile-main-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  check:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node build.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
   build:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

@@ -7,7 +7,9 @@ const cream = '#F7F4EC'
 const ink = '#14120F'
 const account = 'Aviral-PM'
 const width = 860, pad = 40, inner = width - 2 * pad
-const bio = 'AI product manager building Brahman OS, an operating system for product work.'
+const bioLines = ['AI product manager. I build tools that turn research into',
+  'product requirements and evaluate AI systems before they ship.']
+const bio = bioLines.join(' ')
 const unit = 4, pixel = 2 * unit, portraitSize = 40 * pixel
 const lineHeight = 30
 const heroHeight = pad + portraitSize + 100 + lineHeight
@@ -313,16 +315,20 @@ function nameplate() {
 }
 // Break at the clause boundary instead of relying on SVG text compression.
 function twoLines(value, y, size) {
-  const split = value.indexOf(', ') + 1
-  if (!split) throw Error('Missing line break in ' + value)
-  return [value.slice(0,split),value.slice(split+1)].map((line,i) =>
+  let lines = value
+  if (!Array.isArray(value)) {
+    const split = value.indexOf(', ') + 1
+    if (!split) throw Error('Missing line break in ' + value)
+    lines = [value.slice(0,split),value.slice(split+1)]
+  }
+  return lines.map((line,i) =>
     `<text x="${pad}" y="${y+i*lineHeight}" font-family="Georgia,serif" font-size="${size}">${escape(line)}</text>`
   ).join('')
 }
 
 function hero() {
   const photo = `<g class="portrait" transform="translate(${width - pad - portraitSize} ${pad})">${portrait()}</g>`
-  return nameplate() + photo + twoLines(bio,heroHeight-46-lineHeight,23)
+  return nameplate() + photo + twoLines(bioLines,heroHeight-46-lineHeight,23)
 }
 function items(values, columns) {
   return values.map((v,i) => {
